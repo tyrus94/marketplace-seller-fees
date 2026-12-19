@@ -1,0 +1,5051 @@
+{
+  "dataset": "Marketplace Seller Fees",
+  "publisher": "SellerFeeClear",
+  "homepage": "https://sellerfeeclear.com",
+  "description": "Open reference dataset of marketplace, payment processor and ecommerce seller fee schedules for the US, UK, Australia and Canada, transcribed from the fee tables published on sellerfeeclear.com, which are based on each platform's published fee schedule.",
+  "data_source": "https://sellerfeeclear.com/llms-full.txt",
+  "methodology_url": "https://sellerfeeclear.com/how-we-calculate-fees/",
+  "snapshot_date": "2026-12-19",
+  "license": "MIT",
+  "calculation_rules": [
+    "Money is calculated in cents (or pence) and rounded half-up to two decimal places.",
+    "A percentage fee uses the fee basis the official page describes. On eBay that basis includes the item, the shipping or postage the buyer pays, and sales tax where the US table says so.",
+    "A fixed per-order or per-payment fee is added after the percentage, including the threshold eBay uses for orders of 10.00 or less.",
+    "Profit is the amount received minus fees, minus the costs entered. Margin is profit divided by that revenue.",
+    "Custom or negotiated rates, insertion and upgrade fees, dispute fees and seller-level penalties are not modelled."
+  ],
+  "formulas": {
+    "percentage_plus_fixed": "fee = rate x fee basis + fixed fee",
+    "net_payout": "net = amount received - fees - costs",
+    "reverse_price": "price needed to clear a target net = (target net + fixed fee + costs) / (1 - rate)"
+  },
+  "field_notes": {
+    "fees": "Rate rows transcribed verbatim from the fee table on the linked calculator page. fee = fee name or seller tier; applies_to = category, plan or condition; rate = published rate text.",
+    "model_summary": "Present where the calculator page describes its model in one sentence rather than a row-by-row table. Transcribed verbatim.",
+    "worked_examples": "The two worked examples published for the calculator, computed with the calculator's default inputs (see default_example_on_page). result is net take-home after fees and any default shipping or item costs.",
+    "precomputed_table": "Amounts pre-computed on the calculator page at its default settings. The Amount column is the page's headline input; other default inputs may still apply, so result is not always amount minus fees.",
+    "official_sources": "Official platform fee pages linked from the calculator page."
+  },
+  "platforms": [
+    {
+      "id": "ebay",
+      "name": "eBay",
+      "group": "marketplace",
+      "schedules": [
+        {
+          "market": "US",
+          "currency": "USD",
+          "calculator_url": "https://sellerfeeclear.com/ebay-fee-calculator/",
+          "calculator_title": "eBay Fee Calculator",
+          "source_name": "eBay US selling fees",
+          "official_sources": [
+            "https://www.ebay.com/help/selling/fees-credits-invoices/fee-tables?id=4822",
+            "https://www.ebay.com/help/selling/fees-credits-invoices/store-fees?id=4809"
+          ],
+          "fees": [
+            {
+              "fee": "No Store or Starter",
+              "applies_to": "Most categories",
+              "rate": "13.60% up to $7,500, then 2.35%, plus $0.30 / $0.40 per order"
+            },
+            {
+              "fee": "No Store or Starter",
+              "applies_to": "Books, movies and music",
+              "rate": "15.30% up to $7,500, then 2.35%"
+            },
+            {
+              "fee": "No Store or Starter",
+              "applies_to": "Athletic shoes",
+              "rate": "8% at $150 or more (no per-order fee); otherwise 13.60%"
+            },
+            {
+              "fee": "Basic Store and above",
+              "applies_to": "Most categories",
+              "rate": "12.70% up to $2,500, then 2.35%"
+            },
+            {
+              "fee": "Basic Store and above",
+              "applies_to": "Cameras, phones, computers, consoles",
+              "rate": "9.35% up to $2,500, then 2.35%"
+            },
+            {
+              "fee": "Either tier",
+              "applies_to": "Promoted Listings",
+              "rate": "The ad rate you set, on item price plus shipping"
+            }
+          ],
+          "default_example_on_page": "Example: $50 item + $5 shipping + $4.40 sales tax",
+          "worked_examples": [
+            {
+              "amount": "$50.00",
+              "fees": "$8.48",
+              "result": "$22.52"
+            },
+            {
+              "amount": "$100.00",
+              "fees": "$15.28",
+              "result": "$65.72"
+            }
+          ],
+          "precomputed_table": [
+            {
+              "amount": "$10.00",
+              "fees": "$3.04",
+              "result": "-$12.04"
+            },
+            {
+              "amount": "$25.00",
+              "fees": "$5.08",
+              "result": "$0.92"
+            },
+            {
+              "amount": "$50.00",
+              "fees": "$8.48",
+              "result": "$22.52"
+            },
+            {
+              "amount": "$100.00",
+              "fees": "$15.28",
+              "result": "$65.72"
+            },
+            {
+              "amount": "$250.00",
+              "fees": "$35.68",
+              "result": "$195.32"
+            },
+            {
+              "amount": "$500.00",
+              "fees": "$69.68",
+              "result": "$411.32"
+            },
+            {
+              "amount": "$1,000.00",
+              "fees": "$137.68",
+              "result": "$843.32"
+            },
+            {
+              "amount": "$2,500.00",
+              "fees": "$341.68",
+              "result": "$2,139.32"
+            },
+            {
+              "amount": "$5,000.00",
+              "fees": "$681.68",
+              "result": "$4,299.32"
+            }
+          ],
+          "category_rates": [
+            {
+              "fee": "Athletic shoes",
+              "applies_to": "Total $150 or more",
+              "rate": "8% (7% with Basic Store), no per-order fee",
+              "from_calculator": "https://sellerfeeclear.com/ebay-sneaker-fee-calculator/"
+            },
+            {
+              "fee": "Athletic shoes",
+              "applies_to": "Total under $150",
+              "rate": "13.6% (12.7% with Basic Store) plus per-order fee",
+              "from_calculator": "https://sellerfeeclear.com/ebay-sneaker-fee-calculator/"
+            },
+            {
+              "fee": "Trading cards",
+              "applies_to": "No Store or Starter",
+              "rate": "13.25% up to $7,500, then 2.35%",
+              "from_calculator": "https://sellerfeeclear.com/ebay-trading-card-fee-calculator/"
+            },
+            {
+              "fee": "Trading cards",
+              "applies_to": "Basic Store or above",
+              "rate": "12.35% up to $2,500, then 2.35%",
+              "from_calculator": "https://sellerfeeclear.com/ebay-trading-card-fee-calculator/"
+            },
+            {
+              "fee": "Watches",
+              "applies_to": "No Store or Starter",
+              "rate": "15% to $1,000, 6.5% to $7,500, then 3%",
+              "from_calculator": "https://sellerfeeclear.com/ebay-watch-fee-calculator/"
+            },
+            {
+              "fee": "Watches",
+              "applies_to": "Basic Store or above",
+              "rate": "12.5% to $1,000, 4% to $5,000, then 3%",
+              "from_calculator": "https://sellerfeeclear.com/ebay-watch-fee-calculator/"
+            },
+            {
+              "fee": "Jewelry",
+              "applies_to": "Total $5,000 or less",
+              "rate": "15% (13% with Basic Store)",
+              "from_calculator": "https://sellerfeeclear.com/ebay-jewelry-fee-calculator/"
+            },
+            {
+              "fee": "Jewelry",
+              "applies_to": "Total over $5,000",
+              "rate": "9% (7% with Basic Store)",
+              "from_calculator": "https://sellerfeeclear.com/ebay-jewelry-fee-calculator/"
+            },
+            {
+              "fee": "Handbags",
+              "applies_to": "Total $2,000 or less",
+              "rate": "15% (13% with Basic Store)",
+              "from_calculator": "https://sellerfeeclear.com/ebay-handbag-fee-calculator/"
+            },
+            {
+              "fee": "Handbags",
+              "applies_to": "Total over $2,000",
+              "rate": "9% (7% with Basic Store)",
+              "from_calculator": "https://sellerfeeclear.com/ebay-handbag-fee-calculator/"
+            },
+            {
+              "fee": "Guitars and basses",
+              "applies_to": "No Store",
+              "rate": "6.7% up to $7,500, then 2.35%",
+              "from_calculator": "https://sellerfeeclear.com/ebay-guitar-fee-calculator/"
+            },
+            {
+              "fee": "Guitars and basses",
+              "applies_to": "Basic Store",
+              "rate": "6.7% up to $2,500, then 2.35%",
+              "from_calculator": "https://sellerfeeclear.com/ebay-guitar-fee-calculator/"
+            },
+            {
+              "fee": "Books and media",
+              "applies_to": "No Store",
+              "rate": "15.3% up to $7,500, then 2.35%",
+              "from_calculator": "https://sellerfeeclear.com/ebay-book-media-fee-calculator/"
+            },
+            {
+              "fee": "Books and media",
+              "applies_to": "Basic Store",
+              "rate": "15.3% up to $2,500, then 2.35%",
+              "from_calculator": "https://sellerfeeclear.com/ebay-book-media-fee-calculator/"
+            },
+            {
+              "fee": "Coins and paper money",
+              "applies_to": "No Store",
+              "rate": "13.25% up to $7,500, then 2.35%",
+              "from_calculator": "https://sellerfeeclear.com/ebay-coin-bullion-fee-calculator/"
+            },
+            {
+              "fee": "Bullion",
+              "applies_to": "No Store",
+              "rate": "13.6% at $7,500 or less, 7% above",
+              "from_calculator": "https://sellerfeeclear.com/ebay-coin-bullion-fee-calculator/"
+            },
+            {
+              "fee": "Most categories",
+              "applies_to": "No Store",
+              "rate": "13.6% up to $7,500, then 2.35%",
+              "from_calculator": "https://sellerfeeclear.com/ebay-fees-by-category/"
+            },
+            {
+              "fee": "Sneakers",
+              "applies_to": "$150 switch",
+              "rate": "8% at $150+, otherwise 13.6%",
+              "from_calculator": "https://sellerfeeclear.com/ebay-fees-by-category/"
+            }
+          ],
+          "related_category_calculators": [
+            {
+              "title": "eBay Sneaker Fee Calculator",
+              "url": "https://sellerfeeclear.com/ebay-sneaker-fee-calculator/"
+            },
+            {
+              "title": "eBay Trading Card Fee Calculator",
+              "url": "https://sellerfeeclear.com/ebay-trading-card-fee-calculator/"
+            },
+            {
+              "title": "eBay Watch Fee Calculator",
+              "url": "https://sellerfeeclear.com/ebay-watch-fee-calculator/"
+            },
+            {
+              "title": "eBay Jewelry Fee Calculator",
+              "url": "https://sellerfeeclear.com/ebay-jewelry-fee-calculator/"
+            },
+            {
+              "title": "eBay Handbag Fee Calculator",
+              "url": "https://sellerfeeclear.com/ebay-handbag-fee-calculator/"
+            },
+            {
+              "title": "eBay Guitar Fee Calculator",
+              "url": "https://sellerfeeclear.com/ebay-guitar-fee-calculator/"
+            },
+            {
+              "title": "eBay Book and Media Fee Calculator",
+              "url": "https://sellerfeeclear.com/ebay-book-media-fee-calculator/"
+            },
+            {
+              "title": "eBay Coin and Bullion Fee Calculator",
+              "url": "https://sellerfeeclear.com/ebay-coin-bullion-fee-calculator/"
+            },
+            {
+              "title": "eBay Fees by Category",
+              "url": "https://sellerfeeclear.com/ebay-fees-by-category/"
+            }
+          ]
+        },
+        {
+          "market": "UK",
+          "currency": "GBP",
+          "calculator_url": "https://sellerfeeclear.com/uk/ebay-fee-calculator/",
+          "calculator_title": "eBay Fee Calculator UK",
+          "source_name": "eBay UK fees for business sellers",
+          "official_sources": [
+            "https://www.ebay.co.uk/help/selling/fees-credits-invoices/fees-business-sellers?id=4809",
+            "https://www.ebay.co.uk/help/selling/fees-credits-invoices/selling-fees-private-sellers?id=4822",
+            "https://www.ebay.co.uk/sellercentre/news/2024-february/regulatory-operating-fee"
+          ],
+          "fees": [
+            {
+              "fee": "Private seller",
+              "applies_to": "Most categories (not vehicles)",
+              "rate": "No final value fee and no regulatory operating fee"
+            },
+            {
+              "fee": "Business seller",
+              "applies_to": "Clothes, shoes and accessories",
+              "rate": "11.90% plus £0.30 / £0.40 per order"
+            },
+            {
+              "fee": "Business seller",
+              "applies_to": "Business, office and industrial",
+              "rate": "12.50%"
+            },
+            {
+              "fee": "Business seller",
+              "applies_to": "Jewellery and watches",
+              "rate": "14.90% up to £1,000, then 4%"
+            },
+            {
+              "fee": "Business seller",
+              "applies_to": "Regulatory operating fee",
+              "rate": "0.35% of the total amount of the sale"
+            },
+            {
+              "fee": "Business seller",
+              "applies_to": "VAT on fees",
+              "rate": "20% added when the VAT-on-fees option is on. Published rates are ex-VAT"
+            }
+          ],
+          "default_example_on_page": "Example: £40 item + £3.50 postage, business seller, VAT on fees",
+          "worked_examples": [
+            {
+              "amount": "£50.00",
+              "fees": "£8.35",
+              "result": "£30.35"
+            },
+            {
+              "amount": "£100.00",
+              "fees": "£15.70",
+              "result": "£73.00"
+            }
+          ],
+          "precomputed_table": [
+            {
+              "amount": "£10.00",
+              "fees": "£2.47",
+              "result": "-£3.77"
+            },
+            {
+              "amount": "£25.00",
+              "fees": "£4.67",
+              "result": "£9.03"
+            },
+            {
+              "amount": "£50.00",
+              "fees": "£8.35",
+              "result": "£30.35"
+            },
+            {
+              "amount": "£100.00",
+              "fees": "£15.70",
+              "result": "£73.00"
+            },
+            {
+              "amount": "£250.00",
+              "fees": "£37.75",
+              "result": "£200.95"
+            },
+            {
+              "amount": "£500.00",
+              "fees": "£74.50",
+              "result": "£414.20"
+            },
+            {
+              "amount": "£1,000.00",
+              "fees": "£148.00",
+              "result": "£840.70"
+            },
+            {
+              "amount": "£2,500.00",
+              "fees": "£368.50",
+              "result": "£2,120.20"
+            },
+            {
+              "amount": "£5,000.00",
+              "fees": "£736.00",
+              "result": "£4,252.70"
+            }
+          ]
+        },
+        {
+          "market": "AU",
+          "currency": "AUD",
+          "calculator_url": "https://sellerfeeclear.com/au/ebay-fee-calculator/",
+          "calculator_title": "eBay Fee Calculator Australia",
+          "source_name": "eBay Australia Pro selling fees",
+          "official_sources": [
+            "https://www.ebay.com.au/help/selling-fees/selling/selling-fees?id=4822",
+            "https://www.ebay.com.au/help/selling/fees-credits-invoices/ebay-stores-selling-fees-registered-business?id=4809"
+          ],
+          "fees": [
+            {
+              "fee": "Free selling",
+              "applies_to": "Eligible AU sellers at or under A$25,000",
+              "rate": "No final value fee. International sales fee 3.00% incl. GST if posted overseas"
+            },
+            {
+              "fee": "Pro Starter",
+              "applies_to": "All standard categories",
+              "rate": "13.40% up to A$4,000, then 2.50%, plus A$0.30 per order. Incl. GST"
+            },
+            {
+              "fee": "Pro Basic",
+              "applies_to": "Technology devices (tier 1)",
+              "rate": "8.03% up to A$4,000, then 2.75%, plus A$0.33 per order"
+            },
+            {
+              "fee": "Pro Basic",
+              "applies_to": "Most other categories (tier 2)",
+              "rate": "11.44% up to A$4,000, then 2.75%"
+            },
+            {
+              "fee": "Pro Featured",
+              "applies_to": "Most other categories (tier 2)",
+              "rate": "10.34% up to A$4,000, then 2.75%"
+            },
+            {
+              "fee": "Pro Anchor",
+              "applies_to": "Most other categories (tier 2)",
+              "rate": "9.68% up to A$4,000, then 2.75%"
+            },
+            {
+              "fee": "Any Pro plan",
+              "applies_to": "International sales fee",
+              "rate": "1.10% incl. GST when the buyer is outside Australia"
+            }
+          ],
+          "default_example_on_page": "Example: A$80 item + A$10 postage on Pro Starter",
+          "worked_examples": [
+            {
+              "amount": "A$50.00",
+              "fees": "A$8.34",
+              "result": "A$17.66"
+            },
+            {
+              "amount": "A$100.00",
+              "fees": "A$15.04",
+              "result": "A$60.96"
+            }
+          ],
+          "precomputed_table": [
+            {
+              "amount": "A$10.00",
+              "fees": "A$2.98",
+              "result": "-A$16.98"
+            },
+            {
+              "amount": "A$25.00",
+              "fees": "A$4.99",
+              "result": "-A$3.99"
+            },
+            {
+              "amount": "A$50.00",
+              "fees": "A$8.34",
+              "result": "A$17.66"
+            },
+            {
+              "amount": "A$100.00",
+              "fees": "A$15.04",
+              "result": "A$60.96"
+            },
+            {
+              "amount": "A$250.00",
+              "fees": "A$35.14",
+              "result": "A$190.86"
+            },
+            {
+              "amount": "A$500.00",
+              "fees": "A$68.64",
+              "result": "A$407.36"
+            },
+            {
+              "amount": "A$1,000.00",
+              "fees": "A$135.64",
+              "result": "A$840.36"
+            },
+            {
+              "amount": "A$2,500.00",
+              "fees": "A$336.64",
+              "result": "A$2,139.36"
+            },
+            {
+              "amount": "A$5,000.00",
+              "fees": "A$561.55",
+              "result": "A$4,414.45"
+            }
+          ]
+        },
+        {
+          "market": "CA",
+          "currency": "CAD",
+          "calculator_url": "https://sellerfeeclear.com/ca/ebay-fee-calculator/",
+          "calculator_title": "eBay Fee Calculator Canada",
+          "source_name": "eBay Canada selling fees",
+          "official_sources": [
+            "https://www.ebay.ca/help/selling/fees-credits-invoices/selling-fees?id=4822"
+          ],
+          "fees": [
+            {
+              "fee": "Most categories",
+              "applies_to": "No Store",
+              "rate": "13.6% up to C$7,500, then 2.35%"
+            },
+            {
+              "fee": "Per-order fee",
+              "applies_to": "C$10 threshold",
+              "rate": "C$0.30 / C$0.40"
+            }
+          ],
+          "default_example_on_page": "Example: C$100 most-categories sale, no Store",
+          "worked_examples": [
+            {
+              "amount": "C$50.00",
+              "fees": "C$7.20",
+              "result": "C$42.80"
+            },
+            {
+              "amount": "C$100.00",
+              "fees": "C$14.00",
+              "result": "C$86.00"
+            }
+          ],
+          "precomputed_table": [
+            {
+              "amount": "C$10.00",
+              "fees": "C$1.66",
+              "result": "C$8.34"
+            },
+            {
+              "amount": "C$25.00",
+              "fees": "C$3.80",
+              "result": "C$21.20"
+            },
+            {
+              "amount": "C$50.00",
+              "fees": "C$7.20",
+              "result": "C$42.80"
+            },
+            {
+              "amount": "C$100.00",
+              "fees": "C$14.00",
+              "result": "C$86.00"
+            },
+            {
+              "amount": "C$250.00",
+              "fees": "C$34.40",
+              "result": "C$215.60"
+            },
+            {
+              "amount": "C$500.00",
+              "fees": "C$68.40",
+              "result": "C$431.60"
+            },
+            {
+              "amount": "C$1,000.00",
+              "fees": "C$136.40",
+              "result": "C$863.60"
+            },
+            {
+              "amount": "C$2,500.00",
+              "fees": "C$340.40",
+              "result": "C$2,159.60"
+            },
+            {
+              "amount": "C$5,000.00",
+              "fees": "C$680.40",
+              "result": "C$4,319.60"
+            }
+          ]
+        }
+      ],
+      "related_calculators": [
+        {
+          "title": "eBay Profit Calculator",
+          "url": "https://sellerfeeclear.com/ebay-profit-calculator/",
+          "market": "US",
+          "currency": "USD"
+        },
+        {
+          "title": "eBay Shipping Calculator",
+          "url": "https://sellerfeeclear.com/ebay-shipping-calculator/",
+          "market": "US",
+          "currency": "USD"
+        }
+      ]
+    },
+    {
+      "id": "ebay-motors",
+      "name": "eBay Motors",
+      "group": "marketplace",
+      "schedules": [
+        {
+          "market": "US",
+          "currency": "USD",
+          "calculator_url": "https://sellerfeeclear.com/ebay-motors-fee-calculator/",
+          "calculator_title": "eBay Motors Fee Calculator",
+          "source_name": "eBay Motors vehicle fees",
+          "official_sources": [
+            "https://www.ebay.com/help/selling/fees-credits-invoices/fees-selling-vehicles-ebay-motors?id=4127"
+          ],
+          "fees": [
+            {
+              "fee": "Vehicle listing",
+              "applies_to": "$15,000 or less",
+              "rate": "$34 package, no final value fee"
+            },
+            {
+              "fee": "Vehicle listing",
+              "applies_to": "Over $15,000",
+              "rate": "$79 package, no final value fee"
+            },
+            {
+              "fee": "Parts",
+              "applies_to": "No Store",
+              "rate": "13.6% up to $7,500, then 2.35%"
+            }
+          ],
+          "default_example_on_page": "Example: $12,000 vehicle listing",
+          "worked_examples": [
+            {
+              "amount": "$50.00",
+              "fees": "$34.00",
+              "result": "$16.00"
+            },
+            {
+              "amount": "$100.00",
+              "fees": "$34.00",
+              "result": "$66.00"
+            }
+          ],
+          "precomputed_table": [
+            {
+              "amount": "$10.00",
+              "fees": "$34.00",
+              "result": "-$24.00"
+            },
+            {
+              "amount": "$25.00",
+              "fees": "$34.00",
+              "result": "-$9.00"
+            },
+            {
+              "amount": "$50.00",
+              "fees": "$34.00",
+              "result": "$16.00"
+            },
+            {
+              "amount": "$100.00",
+              "fees": "$34.00",
+              "result": "$66.00"
+            },
+            {
+              "amount": "$250.00",
+              "fees": "$34.00",
+              "result": "$216.00"
+            },
+            {
+              "amount": "$500.00",
+              "fees": "$34.00",
+              "result": "$466.00"
+            },
+            {
+              "amount": "$1,000.00",
+              "fees": "$34.00",
+              "result": "$966.00"
+            },
+            {
+              "amount": "$2,500.00",
+              "fees": "$34.00",
+              "result": "$2,466.00"
+            },
+            {
+              "amount": "$5,000.00",
+              "fees": "$34.00",
+              "result": "$4,966.00"
+            }
+          ]
+        },
+        {
+          "market": "UK",
+          "currency": "GBP",
+          "calculator_url": "https://sellerfeeclear.com/uk/ebay-motors-fee-calculator/",
+          "calculator_title": "eBay Motors Fees UK: Vehicle Parts Calculator",
+          "source_name": "eBay UK business fees",
+          "official_sources": [
+            "https://www.ebay.co.uk/help/selling/fees-credits-invoices/business-fees?id=4809"
+          ],
+          "fees": [
+            {
+              "fee": "Vehicle parts",
+              "applies_to": "Business seller",
+              "rate": "9.5% up to £750, then 3%"
+            },
+            {
+              "fee": "Tyres, sat nav, power tools",
+              "applies_to": "Business seller",
+              "rate": "6.9% up to £750, then 3%"
+            }
+          ],
+          "default_example_on_page": "Example: £100 vehicle part, business seller, VAT on fees",
+          "worked_examples": [
+            {
+              "amount": "£50.00",
+              "fees": "£6.40",
+              "result": "£43.60"
+            },
+            {
+              "amount": "£100.00",
+              "fees": "£12.30",
+              "result": "£87.70"
+            }
+          ],
+          "precomputed_table": [
+            {
+              "amount": "£10.00",
+              "fees": "£1.55",
+              "result": "£8.45"
+            },
+            {
+              "amount": "£25.00",
+              "fees": "£3.44",
+              "result": "£21.56"
+            },
+            {
+              "amount": "£50.00",
+              "fees": "£6.40",
+              "result": "£43.60"
+            },
+            {
+              "amount": "£100.00",
+              "fees": "£12.30",
+              "result": "£87.70"
+            },
+            {
+              "amount": "£250.00",
+              "fees": "£30.04",
+              "result": "£219.96"
+            },
+            {
+              "amount": "£500.00",
+              "fees": "£59.58",
+              "result": "£440.42"
+            },
+            {
+              "amount": "£1,000.00",
+              "fees": "£99.18",
+              "result": "£900.82"
+            },
+            {
+              "amount": "£2,500.00",
+              "fees": "£159.48",
+              "result": "£2,340.52"
+            },
+            {
+              "amount": "£5,000.00",
+              "fees": "£259.98",
+              "result": "£4,740.02"
+            }
+          ]
+        }
+      ],
+      "related_calculators": []
+    },
+    {
+      "id": "etsy",
+      "name": "Etsy",
+      "group": "marketplace",
+      "schedules": [
+        {
+          "market": "US",
+          "currency": "USD",
+          "calculator_url": "https://sellerfeeclear.com/etsy-fee-calculator/",
+          "calculator_title": "Etsy Fee Calculator",
+          "source_name": "Etsy Fees & Payments Policy",
+          "official_sources": [
+            "https://help.etsy.com/hc/en-gb/articles/1500011073202-What-is-a-Regulatory-Operating-Fee",
+            "https://www.etsy.com/legal/etsy-payments/",
+            "https://www.etsy.com/legal/fees/"
+          ],
+          "fees": [
+            {
+              "fee": "Listing fee",
+              "applies_to": "Each listing",
+              "rate": "$0.20"
+            },
+            {
+              "fee": "Transaction fee",
+              "applies_to": "Item price plus shipping. US sales tax is excluded",
+              "rate": "6.50%"
+            },
+            {
+              "fee": "Payment processing",
+              "applies_to": "US bank, on the order including tax",
+              "rate": "3% + $0.25"
+            },
+            {
+              "fee": "Offsite Ads",
+              "applies_to": "Attributed order, optional under $10,000 sales",
+              "rate": "15%, or 12% once a shop has $10,000 in sales. Capped at $100"
+            }
+          ],
+          "default_example_on_page": "Example: $40 item + $5 shipping, US bank, listing fee included",
+          "worked_examples": [
+            {
+              "amount": "$50.00",
+              "fees": "$5.68",
+              "result": "$33.32"
+            },
+            {
+              "amount": "$100.00",
+              "fees": "$10.43",
+              "result": "$78.57"
+            }
+          ],
+          "precomputed_table": [
+            {
+              "amount": "$10.00",
+              "fees": "$1.88",
+              "result": "-$2.88"
+            },
+            {
+              "amount": "$25.00",
+              "fees": "$3.30",
+              "result": "$10.70"
+            },
+            {
+              "amount": "$50.00",
+              "fees": "$5.68",
+              "result": "$33.32"
+            },
+            {
+              "amount": "$100.00",
+              "fees": "$10.43",
+              "result": "$78.57"
+            },
+            {
+              "amount": "$250.00",
+              "fees": "$24.68",
+              "result": "$214.32"
+            },
+            {
+              "amount": "$500.00",
+              "fees": "$48.43",
+              "result": "$440.57"
+            },
+            {
+              "amount": "$1,000.00",
+              "fees": "$95.93",
+              "result": "$893.07"
+            },
+            {
+              "amount": "$2,500.00",
+              "fees": "$238.43",
+              "result": "$2,250.57"
+            },
+            {
+              "amount": "$5,000.00",
+              "fees": "$475.93",
+              "result": "$4,513.07"
+            }
+          ]
+        },
+        {
+          "market": "UK",
+          "currency": "GBP",
+          "calculator_url": "https://sellerfeeclear.com/uk/etsy-fee-calculator/",
+          "calculator_title": "Etsy UK Fee Calculator",
+          "source_name": "Etsy UK fees",
+          "official_sources": [
+            "https://www.etsy.com/legal/fees/"
+          ],
+          "fees": [
+            {
+              "fee": "Listing fee",
+              "applies_to": "Billed as $0.20 USD",
+              "rate": "Shown as £0.16 until you edit it to the amount on your payment account"
+            },
+            {
+              "fee": "Transaction fee",
+              "applies_to": "Item price plus postage",
+              "rate": "6.50%"
+            },
+            {
+              "fee": "Payment processing",
+              "applies_to": "UK bank",
+              "rate": "4% + £0.20"
+            },
+            {
+              "fee": "Regulatory operating fee",
+              "applies_to": "Item price plus postage",
+              "rate": "0.48%"
+            },
+            {
+              "fee": "Offsite Ads",
+              "applies_to": "Attributed order",
+              "rate": "15% or 12%. The published cap is $100 USD; this table caps the GBP line at £100"
+            },
+            {
+              "fee": "VAT on fees",
+              "applies_to": "When the VAT option is on",
+              "rate": "20% of Etsy fees"
+            }
+          ],
+          "model_summary": "Uses UK Etsy Payments rate (4% + £0.20) + 6.5% transaction fee + £0.16 listing fee + optional 20% VAT on Etsy seller fees.",
+          "default_example_on_page": "Example: £40 sale, £5 postage, VAT on fees on",
+          "worked_examples": [
+            {
+              "amount": "£50.00",
+              "fees": "£7.68",
+              "result": "£47.32"
+            },
+            {
+              "amount": "£100.00",
+              "fees": "£14.27",
+              "result": "£90.73"
+            }
+          ],
+          "precomputed_table": [
+            {
+              "amount": "£10.00",
+              "fees": "£2.41",
+              "result": "£12.59"
+            },
+            {
+              "amount": "£25.00",
+              "fees": "£4.38",
+              "result": "£25.62"
+            },
+            {
+              "amount": "£50.00",
+              "fees": "£7.68",
+              "result": "£47.32"
+            },
+            {
+              "amount": "£100.00",
+              "fees": "£14.27",
+              "result": "£90.73"
+            },
+            {
+              "amount": "£250.00",
+              "fees": "£34.03",
+              "result": "£220.97"
+            },
+            {
+              "amount": "£500.00",
+              "fees": "£66.97",
+              "result": "£438.03"
+            },
+            {
+              "amount": "£1,000.00",
+              "fees": "£132.85",
+              "result": "£872.15"
+            },
+            {
+              "amount": "£2,500.00",
+              "fees": "£330.49",
+              "result": "£2,174.51"
+            },
+            {
+              "amount": "£5,000.00",
+              "fees": "£659.89",
+              "result": "£4,345.11"
+            }
+          ],
+          "fees_source_page": "https://sellerfeeclear.com/etsy-fee-calculator/"
+        }
+      ],
+      "related_calculators": [
+        {
+          "title": "Etsy Profit Calculator",
+          "url": "https://sellerfeeclear.com/etsy-profit-calculator/",
+          "market": "US",
+          "currency": "USD"
+        }
+      ]
+    },
+    {
+      "id": "amazon",
+      "name": "Amazon",
+      "group": "marketplace",
+      "schedules": [
+        {
+          "market": "US",
+          "currency": "USD",
+          "calculator_url": "https://sellerfeeclear.com/amazon-fba-calculator/",
+          "calculator_title": "Amazon FBA Calculator",
+          "source_name": "Amazon US selling fees",
+          "official_sources": [
+            "https://sell.amazon.com/pricing",
+            "https://sellingpartners.aboutamazon.com/update-to-u-s-referral-and-fulfillment-by-amazon-fees-for-2026"
+          ],
+          "fees": [
+            {
+              "fee": "Referral",
+              "applies_to": "Most categories",
+              "rate": "15%, minimum $0.30"
+            },
+            {
+              "fee": "Referral",
+              "applies_to": "Clothing and accessories",
+              "rate": "5% at $15 or less, 10% above $15 up to $20, 17% above $20"
+            },
+            {
+              "fee": "Referral",
+              "applies_to": "Consumer electronics and computers",
+              "rate": "8%, minimum $0.30"
+            },
+            {
+              "fee": "Referral",
+              "applies_to": "Electronics accessories",
+              "rate": "15% up to $100, then 8%"
+            },
+            {
+              "fee": "FBA fulfilment",
+              "applies_to": "Non-apparel, non-peak, from the current published schedule",
+              "rate": "By size tier and the $10 / $50 price bands"
+            },
+            {
+              "fee": "Monthly storage",
+              "applies_to": "Standard-size, per cubic foot",
+              "rate": "$0.78 Jan–Sep, $2.40 Oct–Dec"
+            }
+          ],
+          "default_example_on_page": "Example: $25 item, small standard, 5 oz, most categories",
+          "worked_examples": [
+            {
+              "amount": "$50.00",
+              "fees": "$11.03",
+              "result": "$29.47"
+            },
+            {
+              "amount": "$100.00",
+              "fees": "$18.79",
+              "result": "$71.71"
+            }
+          ],
+          "precomputed_table": [
+            {
+              "amount": "$10.00",
+              "fees": "$5.03",
+              "result": "-$4.53"
+            },
+            {
+              "amount": "$25.00",
+              "fees": "$7.28",
+              "result": "$8.22"
+            },
+            {
+              "amount": "$50.00",
+              "fees": "$11.03",
+              "result": "$29.47"
+            },
+            {
+              "amount": "$100.00",
+              "fees": "$18.79",
+              "result": "$71.71"
+            },
+            {
+              "amount": "$250.00",
+              "fees": "$41.29",
+              "result": "$199.21"
+            },
+            {
+              "amount": "$500.00",
+              "fees": "$78.79",
+              "result": "$411.71"
+            },
+            {
+              "amount": "$1,000.00",
+              "fees": "$153.79",
+              "result": "$836.71"
+            },
+            {
+              "amount": "$2,500.00",
+              "fees": "$378.79",
+              "result": "$2,111.71"
+            },
+            {
+              "amount": "$5,000.00",
+              "fees": "$753.79",
+              "result": "$4,236.71"
+            }
+          ]
+        },
+        {
+          "market": "UK",
+          "currency": "GBP",
+          "calculator_url": "https://sellerfeeclear.com/uk/amazon-fba-calculator/",
+          "calculator_title": "Amazon FBA Calculator UK",
+          "source_name": "Amazon UK selling fees",
+          "official_sources": [
+            "https://m.media-amazon.com/images/G/02/sell/images/261014-FBA-Rate-Card-EN.pdf",
+            "https://sell.amazon.co.uk/pricing"
+          ],
+          "fees": [
+            {
+              "fee": "Referral",
+              "applies_to": "Most categories",
+              "rate": "15%, minimum £0.25, on the price excluding VAT when you are VAT-registered"
+            },
+            {
+              "fee": "Referral",
+              "applies_to": "Clothing and accessories",
+              "rate": "5% up to £15, 10% up to £20, 15% above. FBA above £40: 15% to £40 then 7%"
+            },
+            {
+              "fee": "Referral",
+              "applies_to": "Consumer electronics and computers",
+              "rate": "7%, minimum £0.25"
+            },
+            {
+              "fee": "Fulfilment",
+              "applies_to": "Local FBA, from the current published schedule",
+              "rate": "Size-tier rate plus a 2% fuel and logistics surcharge"
+            },
+            {
+              "fee": "Monthly storage",
+              "applies_to": "Standard-size, per cubic foot",
+              "rate": "£0.76 Jan–Sep, £1.51 Oct–Dec"
+            },
+            {
+              "fee": "VAT on fees",
+              "applies_to": "Not VAT-registered",
+              "rate": "20% added to Amazon fees. VAT-registered sellers see it as reclaimable"
+            }
+          ],
+          "default_example_on_page": "Example: £50 clothing item, standard envelope, 180 g",
+          "worked_examples": [
+            {
+              "amount": "£50.00",
+              "fees": "£10.79",
+              "result": "£23.21"
+            },
+            {
+              "amount": "£100.00",
+              "fees": "£14.99",
+              "result": "£69.01"
+            }
+          ],
+          "precomputed_table": [
+            {
+              "amount": "£10.00",
+              "fees": "£3.35",
+              "result": "-£9.35"
+            },
+            {
+              "amount": "£25.00",
+              "fees": "£7.25",
+              "result": "£1.75"
+            },
+            {
+              "amount": "£50.00",
+              "fees": "£10.79",
+              "result": "£23.21"
+            },
+            {
+              "amount": "£100.00",
+              "fees": "£14.99",
+              "result": "£69.01"
+            },
+            {
+              "amount": "£250.00",
+              "fees": "£27.59",
+              "result": "£206.41"
+            },
+            {
+              "amount": "£500.00",
+              "fees": "£48.59",
+              "result": "£435.41"
+            },
+            {
+              "amount": "£1,000.00",
+              "fees": "£90.59",
+              "result": "£893.41"
+            },
+            {
+              "amount": "£2,500.00",
+              "fees": "£216.59",
+              "result": "£2,267.41"
+            },
+            {
+              "amount": "£5,000.00",
+              "fees": "£426.59",
+              "result": "£4,557.41"
+            }
+          ]
+        },
+        {
+          "market": "AU",
+          "currency": "AUD",
+          "calculator_url": "https://sellerfeeclear.com/au/amazon-fba-calculator/",
+          "calculator_title": "Amazon Australia FBA Calculator",
+          "source_name": "Amazon Australia selling fees",
+          "official_sources": [
+            "https://sell.amazon.com.au/pricing"
+          ],
+          "fees": [],
+          "model_summary": "Uses Amazon AU AUD referral fee tiers (6%-15%), AU FBA size/weight fulfillment brackets, and 10% GST extraction.",
+          "default_example_on_page": "Example: A$50 Home and Kitchen item, 0.5 kg standard parcel",
+          "worked_examples": [
+            {
+              "amount": "A$50.00",
+              "fees": "A$14.73",
+              "result": "A$35.27"
+            },
+            {
+              "amount": "A$100.00",
+              "fees": "A$21.88",
+              "result": "A$78.12"
+            }
+          ],
+          "precomputed_table": [
+            {
+              "amount": "A$10.00",
+              "fees": "A$9.01",
+              "result": "A$0.99"
+            },
+            {
+              "amount": "A$25.00",
+              "fees": "A$11.15",
+              "result": "A$13.85"
+            },
+            {
+              "amount": "A$50.00",
+              "fees": "A$14.73",
+              "result": "A$35.27"
+            },
+            {
+              "amount": "A$100.00",
+              "fees": "A$21.88",
+              "result": "A$78.12"
+            },
+            {
+              "amount": "A$250.00",
+              "fees": "A$43.33",
+              "result": "A$206.67"
+            },
+            {
+              "amount": "A$500.00",
+              "fees": "A$79.08",
+              "result": "A$420.92"
+            },
+            {
+              "amount": "A$1,000.00",
+              "fees": "A$150.58",
+              "result": "A$849.42"
+            },
+            {
+              "amount": "A$2,500.00",
+              "fees": "A$365.08",
+              "result": "A$2,134.92"
+            },
+            {
+              "amount": "A$5,000.00",
+              "fees": "A$722.58",
+              "result": "A$4,277.42"
+            }
+          ]
+        },
+        {
+          "market": "CA",
+          "currency": "CAD",
+          "calculator_url": "https://sellerfeeclear.com/ca/amazon-fba-calculator/",
+          "calculator_title": "Amazon FBA Calculator Canada",
+          "source_name": "Amazon Canada pricing",
+          "official_sources": [
+            "https://sell.amazon.ca/pricing"
+          ],
+          "fees": [
+            {
+              "fee": "Referral",
+              "applies_to": "Most categories",
+              "rate": "By category, minimum C$0.40"
+            },
+            {
+              "fee": "FBA fulfilment",
+              "applies_to": "Standard, first 100 g",
+              "rate": "C$5.92"
+            }
+          ],
+          "default_example_on_page": "Example: C$50 standard item, 400 g, Everything Else",
+          "worked_examples": [
+            {
+              "amount": "C$50.00",
+              "fees": "C$14.63",
+              "result": "C$35.37"
+            },
+            {
+              "amount": "C$100.00",
+              "fees": "C$22.13",
+              "result": "C$77.87"
+            }
+          ],
+          "precomputed_table": [
+            {
+              "amount": "C$10.00",
+              "fees": "C$7.83",
+              "result": "C$2.17"
+            },
+            {
+              "amount": "C$25.00",
+              "fees": "C$10.88",
+              "result": "C$14.12"
+            },
+            {
+              "amount": "C$50.00",
+              "fees": "C$14.63",
+              "result": "C$35.37"
+            },
+            {
+              "amount": "C$100.00",
+              "fees": "C$22.13",
+              "result": "C$77.87"
+            },
+            {
+              "amount": "C$250.00",
+              "fees": "C$44.63",
+              "result": "C$205.37"
+            },
+            {
+              "amount": "C$500.00",
+              "fees": "C$82.13",
+              "result": "C$417.87"
+            },
+            {
+              "amount": "C$1,000.00",
+              "fees": "C$157.13",
+              "result": "C$842.87"
+            },
+            {
+              "amount": "C$2,500.00",
+              "fees": "C$382.13",
+              "result": "C$2,117.87"
+            },
+            {
+              "amount": "C$5,000.00",
+              "fees": "C$757.13",
+              "result": "C$4,242.87"
+            }
+          ]
+        }
+      ],
+      "related_calculators": [
+        {
+          "title": "Amazon Profit Calculator",
+          "url": "https://sellerfeeclear.com/amazon-profit-calculator/",
+          "market": "US",
+          "currency": "USD"
+        }
+      ]
+    },
+    {
+      "id": "shopify",
+      "name": "Shopify",
+      "group": "ecommerce-platform",
+      "schedules": [
+        {
+          "market": "US",
+          "currency": "USD",
+          "calculator_url": "https://sellerfeeclear.com/shopify-fee-calculator/",
+          "calculator_title": "Shopify Fee Calculator",
+          "source_name": "Shopify pricing",
+          "official_sources": [
+            "https://www.shopify.com/pricing"
+          ],
+          "fees": [
+            {
+              "fee": "Basic online card",
+              "applies_to": "US",
+              "rate": "2.9% + $0.30"
+            },
+            {
+              "fee": "Third-party fee",
+              "applies_to": "Basic",
+              "rate": "2%"
+            },
+            {
+              "fee": "Grow online card",
+              "applies_to": "US",
+              "rate": "2.7% + $0.30",
+              "from_calculator": "https://sellerfeeclear.com/shopify-profit-margin-calculator/"
+            },
+            {
+              "fee": "Advanced online card",
+              "applies_to": "US",
+              "rate": "2.5% + $0.30",
+              "from_calculator": "https://sellerfeeclear.com/shopify-profit-margin-calculator/"
+            }
+          ],
+          "default_example_on_page": "Example: $100 Basic plan online card payment",
+          "worked_examples": [
+            {
+              "amount": "$50.00",
+              "fees": "$1.75",
+              "result": "$48.25"
+            },
+            {
+              "amount": "$100.00",
+              "fees": "$3.20",
+              "result": "$96.80"
+            }
+          ],
+          "precomputed_table": [
+            {
+              "amount": "$10.00",
+              "fees": "$0.59",
+              "result": "$9.41"
+            },
+            {
+              "amount": "$25.00",
+              "fees": "$1.03",
+              "result": "$23.97"
+            },
+            {
+              "amount": "$50.00",
+              "fees": "$1.75",
+              "result": "$48.25"
+            },
+            {
+              "amount": "$100.00",
+              "fees": "$3.20",
+              "result": "$96.80"
+            },
+            {
+              "amount": "$250.00",
+              "fees": "$7.55",
+              "result": "$242.45"
+            },
+            {
+              "amount": "$500.00",
+              "fees": "$14.80",
+              "result": "$485.20"
+            },
+            {
+              "amount": "$1,000.00",
+              "fees": "$29.30",
+              "result": "$970.70"
+            },
+            {
+              "amount": "$2,500.00",
+              "fees": "$72.80",
+              "result": "$2,427.20"
+            },
+            {
+              "amount": "$5,000.00",
+              "fees": "$145.30",
+              "result": "$4,854.70"
+            }
+          ]
+        },
+        {
+          "market": "UK",
+          "currency": "GBP",
+          "calculator_url": "https://sellerfeeclear.com/uk/shopify-fee-calculator/",
+          "calculator_title": "Shopify Fee Calculator UK",
+          "source_name": "Shopify UK pricing",
+          "official_sources": [
+            "https://www.shopify.com/uk/pricing"
+          ],
+          "fees": [
+            {
+              "fee": "Basic online card",
+              "applies_to": "UK cards",
+              "rate": "2% + 25p"
+            },
+            {
+              "fee": "Third-party fee",
+              "applies_to": "Basic",
+              "rate": "2%"
+            }
+          ],
+          "default_example_on_page": "Example: £100 Basic plan online card payment",
+          "worked_examples": [
+            {
+              "amount": "£50.00",
+              "fees": "£1.25",
+              "result": "£48.75"
+            },
+            {
+              "amount": "£100.00",
+              "fees": "£2.25",
+              "result": "£97.75"
+            }
+          ],
+          "precomputed_table": [
+            {
+              "amount": "£10.00",
+              "fees": "£0.45",
+              "result": "£9.55"
+            },
+            {
+              "amount": "£25.00",
+              "fees": "£0.75",
+              "result": "£24.25"
+            },
+            {
+              "amount": "£50.00",
+              "fees": "£1.25",
+              "result": "£48.75"
+            },
+            {
+              "amount": "£100.00",
+              "fees": "£2.25",
+              "result": "£97.75"
+            },
+            {
+              "amount": "£250.00",
+              "fees": "£5.25",
+              "result": "£244.75"
+            },
+            {
+              "amount": "£500.00",
+              "fees": "£10.25",
+              "result": "£489.75"
+            },
+            {
+              "amount": "£1,000.00",
+              "fees": "£20.25",
+              "result": "£979.75"
+            },
+            {
+              "amount": "£2,500.00",
+              "fees": "£50.25",
+              "result": "£2,449.75"
+            },
+            {
+              "amount": "£5,000.00",
+              "fees": "£100.25",
+              "result": "£4,899.75"
+            }
+          ]
+        },
+        {
+          "market": "AU",
+          "currency": "AUD",
+          "calculator_url": "https://sellerfeeclear.com/au/shopify-fee-calculator/",
+          "calculator_title": "Shopify Fee Calculator Australia",
+          "source_name": "Shopify Australia pricing",
+          "official_sources": [
+            "https://www.shopify.com/au/pricing"
+          ],
+          "fees": [
+            {
+              "fee": "Basic online card",
+              "applies_to": "Domestic",
+              "rate": "1.7% + 30¢"
+            },
+            {
+              "fee": "Third-party fee",
+              "applies_to": "Basic",
+              "rate": "2%"
+            }
+          ],
+          "default_example_on_page": "Example: A$100 Basic plan online card payment",
+          "worked_examples": [
+            {
+              "amount": "A$50.00",
+              "fees": "A$1.15",
+              "result": "A$48.85"
+            },
+            {
+              "amount": "A$100.00",
+              "fees": "A$2.00",
+              "result": "A$98.00"
+            }
+          ],
+          "precomputed_table": [
+            {
+              "amount": "A$10.00",
+              "fees": "A$0.47",
+              "result": "A$9.53"
+            },
+            {
+              "amount": "A$25.00",
+              "fees": "A$0.73",
+              "result": "A$24.27"
+            },
+            {
+              "amount": "A$50.00",
+              "fees": "A$1.15",
+              "result": "A$48.85"
+            },
+            {
+              "amount": "A$100.00",
+              "fees": "A$2.00",
+              "result": "A$98.00"
+            },
+            {
+              "amount": "A$250.00",
+              "fees": "A$4.55",
+              "result": "A$245.45"
+            },
+            {
+              "amount": "A$500.00",
+              "fees": "A$8.80",
+              "result": "A$491.20"
+            },
+            {
+              "amount": "A$1,000.00",
+              "fees": "A$17.30",
+              "result": "A$982.70"
+            },
+            {
+              "amount": "A$2,500.00",
+              "fees": "A$42.80",
+              "result": "A$2,457.20"
+            },
+            {
+              "amount": "A$5,000.00",
+              "fees": "A$85.30",
+              "result": "A$4,914.70"
+            }
+          ]
+        }
+      ],
+      "related_calculators": [
+        {
+          "title": "Shopify Profit Margin Calculator",
+          "url": "https://sellerfeeclear.com/shopify-profit-margin-calculator/",
+          "market": "US",
+          "currency": "USD"
+        }
+      ]
+    },
+    {
+      "id": "paypal",
+      "name": "PayPal",
+      "group": "payment-processor",
+      "schedules": [
+        {
+          "market": "US",
+          "currency": "USD",
+          "calculator_url": "https://sellerfeeclear.com/paypal-fee-calculator/",
+          "calculator_title": "PayPal Fee Calculator",
+          "source_name": "PayPal US merchant fees",
+          "official_sources": [
+            "https://www.paypal.com/us/business/paypal-business-fees"
+          ],
+          "fees": [
+            {
+              "fee": "PayPal Checkout / Buttons",
+              "applies_to": "Domestic commercial",
+              "rate": "3.49% + $0.49"
+            },
+            {
+              "fee": "Standard card checkout",
+              "applies_to": "Domestic",
+              "rate": "2.99% + $0.49"
+            },
+            {
+              "fee": "Invoicing",
+              "applies_to": "PayPal Checkout on an invoice",
+              "rate": "3.49% + $0.49"
+            },
+            {
+              "fee": "Invoicing",
+              "applies_to": "Card, Apple Pay or other wallets",
+              "rate": "2.99% + $0.49"
+            },
+            {
+              "fee": "QR code",
+              "applies_to": "In person",
+              "rate": "2.29% + $0.09"
+            },
+            {
+              "fee": "International",
+              "applies_to": "Added to the domestic rate",
+              "rate": "1.50%"
+            },
+            {
+              "fee": "Currency conversion",
+              "applies_to": "Published spread, estimate",
+              "rate": "3.00% of the amount"
+            }
+          ],
+          "default_example_on_page": "Example: $100 PayPal Checkout payment",
+          "worked_examples": [
+            {
+              "amount": "$50.00",
+              "fees": "$2.24",
+              "result": "$47.76"
+            },
+            {
+              "amount": "$100.00",
+              "fees": "$3.98",
+              "result": "$96.02"
+            }
+          ],
+          "precomputed_table": [
+            {
+              "amount": "$10.00",
+              "fees": "$0.84",
+              "result": "$9.16"
+            },
+            {
+              "amount": "$25.00",
+              "fees": "$1.36",
+              "result": "$23.64"
+            },
+            {
+              "amount": "$50.00",
+              "fees": "$2.24",
+              "result": "$47.76"
+            },
+            {
+              "amount": "$100.00",
+              "fees": "$3.98",
+              "result": "$96.02"
+            },
+            {
+              "amount": "$250.00",
+              "fees": "$9.22",
+              "result": "$240.78"
+            },
+            {
+              "amount": "$500.00",
+              "fees": "$17.94",
+              "result": "$482.06"
+            },
+            {
+              "amount": "$1,000.00",
+              "fees": "$35.39",
+              "result": "$964.61"
+            },
+            {
+              "amount": "$2,500.00",
+              "fees": "$87.74",
+              "result": "$2,412.26"
+            },
+            {
+              "amount": "$5,000.00",
+              "fees": "$174.99",
+              "result": "$4,825.01"
+            }
+          ]
+        },
+        {
+          "market": "UK",
+          "currency": "GBP",
+          "calculator_url": "https://sellerfeeclear.com/uk/paypal-fee-calculator/",
+          "calculator_title": "PayPal Fee Calculator UK",
+          "source_name": "PayPal UK merchant fees",
+          "official_sources": [
+            "https://www.paypal.com/uk/business/paypal-business-fees"
+          ],
+          "fees": [
+            {
+              "fee": "Domestic commercial and PayPal Checkout",
+              "applies_to": "UK sender",
+              "rate": "2.90% + £0.30"
+            },
+            {
+              "fee": "Card-funded guest checkout",
+              "applies_to": "UK",
+              "rate": "1.20% + £0.30"
+            },
+            {
+              "fee": "QR code",
+              "applies_to": "£10.01 and above",
+              "rate": "1.50% + £0.10"
+            },
+            {
+              "fee": "QR code",
+              "applies_to": "£10.00 and below",
+              "rate": "2.00% + £0.05"
+            },
+            {
+              "fee": "International",
+              "applies_to": "EEA sender, added",
+              "rate": "1.29%"
+            },
+            {
+              "fee": "International",
+              "applies_to": "All other markets, added",
+              "rate": "1.99%"
+            },
+            {
+              "fee": "Currency conversion",
+              "applies_to": "Business conversion spread, estimate",
+              "rate": "3% above the base exchange rate"
+            }
+          ],
+          "default_example_on_page": "Example: £100 PayPal Checkout payment from the UK",
+          "worked_examples": [
+            {
+              "amount": "£50.00",
+              "fees": "£1.75",
+              "result": "£48.25"
+            },
+            {
+              "amount": "£100.00",
+              "fees": "£3.20",
+              "result": "£96.80"
+            }
+          ],
+          "precomputed_table": [
+            {
+              "amount": "£10.00",
+              "fees": "£0.59",
+              "result": "£9.41"
+            },
+            {
+              "amount": "£25.00",
+              "fees": "£1.03",
+              "result": "£23.97"
+            },
+            {
+              "amount": "£50.00",
+              "fees": "£1.75",
+              "result": "£48.25"
+            },
+            {
+              "amount": "£100.00",
+              "fees": "£3.20",
+              "result": "£96.80"
+            },
+            {
+              "amount": "£250.00",
+              "fees": "£7.55",
+              "result": "£242.45"
+            },
+            {
+              "amount": "£500.00",
+              "fees": "£14.80",
+              "result": "£485.20"
+            },
+            {
+              "amount": "£1,000.00",
+              "fees": "£29.30",
+              "result": "£970.70"
+            },
+            {
+              "amount": "£2,500.00",
+              "fees": "£72.80",
+              "result": "£2,427.20"
+            },
+            {
+              "amount": "£5,000.00",
+              "fees": "£145.30",
+              "result": "£4,854.70"
+            }
+          ]
+        },
+        {
+          "market": "AU",
+          "currency": "AUD",
+          "calculator_url": "https://sellerfeeclear.com/au/paypal-fee-calculator/",
+          "calculator_title": "PayPal Fee Calculator Australia",
+          "source_name": "PayPal Australia fees",
+          "official_sources": [
+            "https://www.paypal.com/au/business/paypal-business-fees"
+          ],
+          "fees": [
+            {
+              "fee": "Domestic commercial",
+              "applies_to": "AUD",
+              "rate": "2.9% + A$0.30"
+            },
+            {
+              "fee": "International",
+              "applies_to": "Added",
+              "rate": "1%"
+            }
+          ],
+          "default_example_on_page": "Example: A$100 domestic commercial payment",
+          "worked_examples": [
+            {
+              "amount": "A$50.00",
+              "fees": "A$1.75",
+              "result": "A$48.25"
+            },
+            {
+              "amount": "A$100.00",
+              "fees": "A$3.20",
+              "result": "A$96.80"
+            }
+          ],
+          "precomputed_table": [
+            {
+              "amount": "A$10.00",
+              "fees": "A$0.59",
+              "result": "A$9.41"
+            },
+            {
+              "amount": "A$25.00",
+              "fees": "A$1.03",
+              "result": "A$23.97"
+            },
+            {
+              "amount": "A$50.00",
+              "fees": "A$1.75",
+              "result": "A$48.25"
+            },
+            {
+              "amount": "A$100.00",
+              "fees": "A$3.20",
+              "result": "A$96.80"
+            },
+            {
+              "amount": "A$250.00",
+              "fees": "A$7.55",
+              "result": "A$242.45"
+            },
+            {
+              "amount": "A$500.00",
+              "fees": "A$14.80",
+              "result": "A$485.20"
+            },
+            {
+              "amount": "A$1,000.00",
+              "fees": "A$29.30",
+              "result": "A$970.70"
+            },
+            {
+              "amount": "A$2,500.00",
+              "fees": "A$72.80",
+              "result": "A$2,427.20"
+            },
+            {
+              "amount": "A$5,000.00",
+              "fees": "A$145.30",
+              "result": "A$4,854.70"
+            }
+          ]
+        },
+        {
+          "market": "CA",
+          "currency": "CAD",
+          "calculator_url": "https://sellerfeeclear.com/ca/paypal-fee-calculator/",
+          "calculator_title": "PayPal Fee Calculator Canada",
+          "source_name": "PayPal Canada fees",
+          "official_sources": [
+            "https://www.paypal.com/ca/business/paypal-business-fees"
+          ],
+          "fees": [
+            {
+              "fee": "Domestic commercial",
+              "applies_to": "CAD",
+              "rate": "2.9% + C$0.30"
+            },
+            {
+              "fee": "Pay Later",
+              "applies_to": "CAD",
+              "rate": "4.9% + C$0.30"
+            }
+          ],
+          "default_example_on_page": "Example: C$100 domestic commercial payment",
+          "worked_examples": [
+            {
+              "amount": "C$50.00",
+              "fees": "C$1.75",
+              "result": "C$48.25"
+            },
+            {
+              "amount": "C$100.00",
+              "fees": "C$3.20",
+              "result": "C$96.80"
+            }
+          ],
+          "precomputed_table": [
+            {
+              "amount": "C$10.00",
+              "fees": "C$0.59",
+              "result": "C$9.41"
+            },
+            {
+              "amount": "C$25.00",
+              "fees": "C$1.03",
+              "result": "C$23.97"
+            },
+            {
+              "amount": "C$50.00",
+              "fees": "C$1.75",
+              "result": "C$48.25"
+            },
+            {
+              "amount": "C$100.00",
+              "fees": "C$3.20",
+              "result": "C$96.80"
+            },
+            {
+              "amount": "C$250.00",
+              "fees": "C$7.55",
+              "result": "C$242.45"
+            },
+            {
+              "amount": "C$500.00",
+              "fees": "C$14.80",
+              "result": "C$485.20"
+            },
+            {
+              "amount": "C$1,000.00",
+              "fees": "C$29.30",
+              "result": "C$970.70"
+            },
+            {
+              "amount": "C$2,500.00",
+              "fees": "C$72.80",
+              "result": "C$2,427.20"
+            },
+            {
+              "amount": "C$5,000.00",
+              "fees": "C$145.30",
+              "result": "C$4,854.70"
+            }
+          ]
+        }
+      ],
+      "related_calculators": [
+        {
+          "title": "PayPal Goods & Services Fee Calculator",
+          "url": "https://sellerfeeclear.com/paypal-goods-and-services-fee-calculator/",
+          "market": "US",
+          "currency": "USD"
+        },
+        {
+          "title": "PayPal International Fee Calculator",
+          "url": "https://sellerfeeclear.com/paypal-international-fee-calculator/",
+          "market": "US",
+          "currency": "USD"
+        }
+      ]
+    },
+    {
+      "id": "stripe",
+      "name": "Stripe",
+      "group": "payment-processor",
+      "schedules": [
+        {
+          "market": "US",
+          "currency": "USD",
+          "calculator_url": "https://sellerfeeclear.com/stripe-fee-calculator/",
+          "calculator_title": "Stripe Fee Calculator",
+          "source_name": "Stripe payment method pricing",
+          "official_sources": [
+            "https://stripe.com/payments/pricing",
+            "https://stripe.com/pricing/local-payment-methods"
+          ],
+          "fees": [
+            {
+              "fee": "Online card",
+              "applies_to": "Domestic",
+              "rate": "2.9% + $0.30"
+            },
+            {
+              "fee": "Link",
+              "applies_to": "Domestic card",
+              "rate": "2.9% + $0.30"
+            },
+            {
+              "fee": "Manually entered card",
+              "applies_to": "Added to the card rate",
+              "rate": "0.5%"
+            },
+            {
+              "fee": "International card",
+              "applies_to": "Added",
+              "rate": "1.5%"
+            },
+            {
+              "fee": "Currency conversion",
+              "applies_to": "Added",
+              "rate": "1%"
+            },
+            {
+              "fee": "ACH Direct Debit",
+              "applies_to": "Standard settlement",
+              "rate": "0.8%, capped at $5.00"
+            }
+          ],
+          "default_example_on_page": "Example: $100 domestic online card payment",
+          "worked_examples": [
+            {
+              "amount": "$50.00",
+              "fees": "$1.75",
+              "result": "$48.25"
+            },
+            {
+              "amount": "$100.00",
+              "fees": "$3.20",
+              "result": "$96.80"
+            }
+          ],
+          "precomputed_table": [
+            {
+              "amount": "$10.00",
+              "fees": "$0.59",
+              "result": "$9.41"
+            },
+            {
+              "amount": "$25.00",
+              "fees": "$1.03",
+              "result": "$23.97"
+            },
+            {
+              "amount": "$50.00",
+              "fees": "$1.75",
+              "result": "$48.25"
+            },
+            {
+              "amount": "$100.00",
+              "fees": "$3.20",
+              "result": "$96.80"
+            },
+            {
+              "amount": "$250.00",
+              "fees": "$7.55",
+              "result": "$242.45"
+            },
+            {
+              "amount": "$500.00",
+              "fees": "$14.80",
+              "result": "$485.20"
+            },
+            {
+              "amount": "$1,000.00",
+              "fees": "$29.30",
+              "result": "$970.70"
+            },
+            {
+              "amount": "$2,500.00",
+              "fees": "$72.80",
+              "result": "$2,427.20"
+            },
+            {
+              "amount": "$5,000.00",
+              "fees": "$145.30",
+              "result": "$4,854.70"
+            }
+          ]
+        },
+        {
+          "market": "UK",
+          "currency": "GBP",
+          "calculator_url": "https://sellerfeeclear.com/uk/stripe-fee-calculator/",
+          "calculator_title": "Stripe Fee Calculator UK",
+          "source_name": "Stripe UK pricing",
+          "official_sources": [
+            "https://stripe.com/gb/pricing"
+          ],
+          "fees": [
+            {
+              "fee": "UK cards",
+              "applies_to": "Standard",
+              "rate": "1.5% + 20p"
+            },
+            {
+              "fee": "International cards",
+              "applies_to": "Standard",
+              "rate": "3.15% + 20p"
+            }
+          ],
+          "default_example_on_page": "Example: £100 domestic card payment",
+          "worked_examples": [
+            {
+              "amount": "£50.00",
+              "fees": "£0.95",
+              "result": "£49.05"
+            },
+            {
+              "amount": "£100.00",
+              "fees": "£1.70",
+              "result": "£98.30"
+            }
+          ],
+          "precomputed_table": [
+            {
+              "amount": "£10.00",
+              "fees": "£0.35",
+              "result": "£9.65"
+            },
+            {
+              "amount": "£25.00",
+              "fees": "£0.58",
+              "result": "£24.42"
+            },
+            {
+              "amount": "£50.00",
+              "fees": "£0.95",
+              "result": "£49.05"
+            },
+            {
+              "amount": "£100.00",
+              "fees": "£1.70",
+              "result": "£98.30"
+            },
+            {
+              "amount": "£250.00",
+              "fees": "£3.95",
+              "result": "£246.05"
+            },
+            {
+              "amount": "£500.00",
+              "fees": "£7.70",
+              "result": "£492.30"
+            },
+            {
+              "amount": "£1,000.00",
+              "fees": "£15.20",
+              "result": "£984.80"
+            },
+            {
+              "amount": "£2,500.00",
+              "fees": "£37.70",
+              "result": "£2,462.30"
+            },
+            {
+              "amount": "£5,000.00",
+              "fees": "£75.20",
+              "result": "£4,924.80"
+            }
+          ]
+        },
+        {
+          "market": "AU",
+          "currency": "AUD",
+          "calculator_url": "https://sellerfeeclear.com/au/stripe-fee-calculator/",
+          "calculator_title": "Stripe Fee Calculator Australia",
+          "source_name": "Stripe Australia pricing",
+          "official_sources": [
+            "https://stripe.com/au/pricing"
+          ],
+          "fees": [
+            {
+              "fee": "Domestic cards",
+              "applies_to": "AUD",
+              "rate": "1.65% + A$0.30"
+            },
+            {
+              "fee": "International cards",
+              "applies_to": "AUD",
+              "rate": "3.5% + A$0.30"
+            }
+          ],
+          "default_example_on_page": "Example: A$100 domestic card payment",
+          "worked_examples": [
+            {
+              "amount": "A$50.00",
+              "fees": "A$1.13",
+              "result": "A$48.87"
+            },
+            {
+              "amount": "A$100.00",
+              "fees": "A$1.95",
+              "result": "A$98.05"
+            }
+          ],
+          "precomputed_table": [
+            {
+              "amount": "A$10.00",
+              "fees": "A$0.47",
+              "result": "A$9.53"
+            },
+            {
+              "amount": "A$25.00",
+              "fees": "A$0.71",
+              "result": "A$24.29"
+            },
+            {
+              "amount": "A$50.00",
+              "fees": "A$1.13",
+              "result": "A$48.87"
+            },
+            {
+              "amount": "A$100.00",
+              "fees": "A$1.95",
+              "result": "A$98.05"
+            },
+            {
+              "amount": "A$250.00",
+              "fees": "A$4.43",
+              "result": "A$245.57"
+            },
+            {
+              "amount": "A$500.00",
+              "fees": "A$8.55",
+              "result": "A$491.45"
+            },
+            {
+              "amount": "A$1,000.00",
+              "fees": "A$16.80",
+              "result": "A$983.20"
+            },
+            {
+              "amount": "A$2,500.00",
+              "fees": "A$41.55",
+              "result": "A$2,458.45"
+            },
+            {
+              "amount": "A$5,000.00",
+              "fees": "A$82.80",
+              "result": "A$4,917.20"
+            }
+          ]
+        },
+        {
+          "market": "CA",
+          "currency": "CAD",
+          "calculator_url": "https://sellerfeeclear.com/ca/stripe-fee-calculator/",
+          "calculator_title": "Stripe Fee Calculator Canada",
+          "source_name": "Stripe Canada pricing",
+          "official_sources": [
+            "https://stripe.com/en-ca/pricing"
+          ],
+          "fees": [
+            {
+              "fee": "Domestic cards",
+              "applies_to": "CAD",
+              "rate": "2.9% + C$0.30"
+            },
+            {
+              "fee": "International cards",
+              "applies_to": "Added",
+              "rate": "0.8%"
+            }
+          ],
+          "default_example_on_page": "Example: C$100 domestic card payment",
+          "worked_examples": [
+            {
+              "amount": "C$50.00",
+              "fees": "C$1.75",
+              "result": "C$48.25"
+            },
+            {
+              "amount": "C$100.00",
+              "fees": "C$3.20",
+              "result": "C$96.80"
+            }
+          ],
+          "precomputed_table": [
+            {
+              "amount": "C$10.00",
+              "fees": "C$0.59",
+              "result": "C$9.41"
+            },
+            {
+              "amount": "C$25.00",
+              "fees": "C$1.03",
+              "result": "C$23.97"
+            },
+            {
+              "amount": "C$50.00",
+              "fees": "C$1.75",
+              "result": "C$48.25"
+            },
+            {
+              "amount": "C$100.00",
+              "fees": "C$3.20",
+              "result": "C$96.80"
+            },
+            {
+              "amount": "C$250.00",
+              "fees": "C$7.55",
+              "result": "C$242.45"
+            },
+            {
+              "amount": "C$500.00",
+              "fees": "C$14.80",
+              "result": "C$485.20"
+            },
+            {
+              "amount": "C$1,000.00",
+              "fees": "C$29.30",
+              "result": "C$970.70"
+            },
+            {
+              "amount": "C$2,500.00",
+              "fees": "C$72.80",
+              "result": "C$2,427.20"
+            },
+            {
+              "amount": "C$5,000.00",
+              "fees": "C$145.30",
+              "result": "C$4,854.70"
+            }
+          ]
+        }
+      ],
+      "related_calculators": []
+    },
+    {
+      "id": "square",
+      "name": "Square",
+      "group": "payment-processor",
+      "schedules": [
+        {
+          "market": "US",
+          "currency": "USD",
+          "calculator_url": "https://sellerfeeclear.com/square-fee-calculator/",
+          "calculator_title": "Square Fee Calculator",
+          "source_name": "Square payment fees",
+          "official_sources": [
+            "https://squareup.com/us/en/payments/our-fees"
+          ],
+          "fees": [
+            {
+              "fee": "Square Free",
+              "applies_to": "Tap, dip or swipe",
+              "rate": "2.6% + $0.15"
+            },
+            {
+              "fee": "Square Free",
+              "applies_to": "Online checkout and invoices",
+              "rate": "3.3% + $0.30"
+            },
+            {
+              "fee": "Square Free",
+              "applies_to": "Keyed-in or card on file",
+              "rate": "3.5% + $0.15"
+            },
+            {
+              "fee": "Square Plus",
+              "applies_to": "Tap, dip or swipe",
+              "rate": "2.5% + $0.15"
+            },
+            {
+              "fee": "Square Plus",
+              "applies_to": "Online checkout and invoices",
+              "rate": "2.9% + $0.30"
+            },
+            {
+              "fee": "Square Premium",
+              "applies_to": "Tap, dip or swipe",
+              "rate": "2.4% + $0.15"
+            },
+            {
+              "fee": "All plans",
+              "applies_to": "Keyed-in or card on file",
+              "rate": "3.5% + $0.15"
+            }
+          ],
+          "default_example_on_page": "Example: $50 in-person payment on Square Free",
+          "worked_examples": [
+            {
+              "amount": "$50.00",
+              "fees": "$1.45",
+              "result": "$48.55"
+            },
+            {
+              "amount": "$100.00",
+              "fees": "$2.75",
+              "result": "$97.25"
+            }
+          ],
+          "precomputed_table": [
+            {
+              "amount": "$10.00",
+              "fees": "$0.41",
+              "result": "$9.59"
+            },
+            {
+              "amount": "$25.00",
+              "fees": "$0.80",
+              "result": "$24.20"
+            },
+            {
+              "amount": "$50.00",
+              "fees": "$1.45",
+              "result": "$48.55"
+            },
+            {
+              "amount": "$100.00",
+              "fees": "$2.75",
+              "result": "$97.25"
+            },
+            {
+              "amount": "$250.00",
+              "fees": "$6.65",
+              "result": "$243.35"
+            },
+            {
+              "amount": "$500.00",
+              "fees": "$13.15",
+              "result": "$486.85"
+            },
+            {
+              "amount": "$1,000.00",
+              "fees": "$26.15",
+              "result": "$973.85"
+            },
+            {
+              "amount": "$2,500.00",
+              "fees": "$65.15",
+              "result": "$2,434.85"
+            },
+            {
+              "amount": "$5,000.00",
+              "fees": "$130.15",
+              "result": "$4,869.85"
+            }
+          ]
+        },
+        {
+          "market": "AU",
+          "currency": "AUD",
+          "calculator_url": "https://sellerfeeclear.com/au/square-fee-calculator/",
+          "calculator_title": "Square Fee Calculator Australia",
+          "source_name": "Square Australia fees",
+          "official_sources": [
+            "https://squareup.com/au/en/payments/our-fees"
+          ],
+          "fees": [
+            {
+              "fee": "In-person",
+              "applies_to": "AUD",
+              "rate": "1.6%"
+            },
+            {
+              "fee": "Online, manual, invoice",
+              "applies_to": "AUD",
+              "rate": "2.2%"
+            }
+          ],
+          "default_example_on_page": "Example: A$100 in-person payment",
+          "worked_examples": [
+            {
+              "amount": "A$50.00",
+              "fees": "A$0.80",
+              "result": "A$49.20"
+            },
+            {
+              "amount": "A$100.00",
+              "fees": "A$1.60",
+              "result": "A$98.40"
+            }
+          ],
+          "precomputed_table": [
+            {
+              "amount": "A$10.00",
+              "fees": "A$0.16",
+              "result": "A$9.84"
+            },
+            {
+              "amount": "A$25.00",
+              "fees": "A$0.40",
+              "result": "A$24.60"
+            },
+            {
+              "amount": "A$50.00",
+              "fees": "A$0.80",
+              "result": "A$49.20"
+            },
+            {
+              "amount": "A$100.00",
+              "fees": "A$1.60",
+              "result": "A$98.40"
+            },
+            {
+              "amount": "A$250.00",
+              "fees": "A$4.00",
+              "result": "A$246.00"
+            },
+            {
+              "amount": "A$500.00",
+              "fees": "A$8.00",
+              "result": "A$492.00"
+            },
+            {
+              "amount": "A$1,000.00",
+              "fees": "A$16.00",
+              "result": "A$984.00"
+            },
+            {
+              "amount": "A$2,500.00",
+              "fees": "A$40.00",
+              "result": "A$2,460.00"
+            },
+            {
+              "amount": "A$5,000.00",
+              "fees": "A$80.00",
+              "result": "A$4,920.00"
+            }
+          ]
+        },
+        {
+          "market": "CA",
+          "currency": "CAD",
+          "calculator_url": "https://sellerfeeclear.com/ca/square-fee-calculator/",
+          "calculator_title": "Square Fee Calculator Canada",
+          "source_name": "Square Canada fees",
+          "official_sources": [
+            "https://squareup.com/ca/en/payments/our-fees"
+          ],
+          "fees": [
+            {
+              "fee": "In-person credit",
+              "applies_to": "CAD",
+              "rate": "2.5%"
+            },
+            {
+              "fee": "Online",
+              "applies_to": "CAD",
+              "rate": "2.8% + C$0.30"
+            }
+          ],
+          "default_example_on_page": "Example: C$100 in-person credit payment",
+          "worked_examples": [
+            {
+              "amount": "C$50.00",
+              "fees": "C$1.25",
+              "result": "C$48.75"
+            },
+            {
+              "amount": "C$100.00",
+              "fees": "C$2.50",
+              "result": "C$97.50"
+            }
+          ],
+          "precomputed_table": [
+            {
+              "amount": "C$10.00",
+              "fees": "C$0.25",
+              "result": "C$9.75"
+            },
+            {
+              "amount": "C$25.00",
+              "fees": "C$0.63",
+              "result": "C$24.37"
+            },
+            {
+              "amount": "C$50.00",
+              "fees": "C$1.25",
+              "result": "C$48.75"
+            },
+            {
+              "amount": "C$100.00",
+              "fees": "C$2.50",
+              "result": "C$97.50"
+            },
+            {
+              "amount": "C$250.00",
+              "fees": "C$6.25",
+              "result": "C$243.75"
+            },
+            {
+              "amount": "C$500.00",
+              "fees": "C$12.50",
+              "result": "C$487.50"
+            },
+            {
+              "amount": "C$1,000.00",
+              "fees": "C$25.00",
+              "result": "C$975.00"
+            },
+            {
+              "amount": "C$2,500.00",
+              "fees": "C$62.50",
+              "result": "C$2,437.50"
+            },
+            {
+              "amount": "C$5,000.00",
+              "fees": "C$125.00",
+              "result": "C$4,875.00"
+            }
+          ]
+        }
+      ],
+      "related_calculators": []
+    },
+    {
+      "id": "cash-app",
+      "name": "Cash App",
+      "group": "payment-processor",
+      "schedules": [
+        {
+          "market": "US",
+          "currency": "USD",
+          "calculator_url": "https://sellerfeeclear.com/cash-app-fee-calculator/",
+          "calculator_title": "Cash App Fee Calculator",
+          "source_name": "Cash App fees",
+          "official_sources": [
+            "https://cash.app/help/us/en-us/6521-fees"
+          ],
+          "fees": [
+            {
+              "fee": "Business payment",
+              "applies_to": "Received from Cash App",
+              "rate": "2.6% + $0.15"
+            },
+            {
+              "fee": "Tap to Pay",
+              "applies_to": "Card tap",
+              "rate": "3%"
+            }
+          ],
+          "default_example_on_page": "Example: $100 Cash App for Business payment",
+          "worked_examples": [
+            {
+              "amount": "$50.00",
+              "fees": "$1.45",
+              "result": "$48.55"
+            },
+            {
+              "amount": "$100.00",
+              "fees": "$2.75",
+              "result": "$97.25"
+            }
+          ],
+          "precomputed_table": [
+            {
+              "amount": "$10.00",
+              "fees": "$0.41",
+              "result": "$9.59"
+            },
+            {
+              "amount": "$25.00",
+              "fees": "$0.80",
+              "result": "$24.20"
+            },
+            {
+              "amount": "$50.00",
+              "fees": "$1.45",
+              "result": "$48.55"
+            },
+            {
+              "amount": "$100.00",
+              "fees": "$2.75",
+              "result": "$97.25"
+            },
+            {
+              "amount": "$250.00",
+              "fees": "$6.65",
+              "result": "$243.35"
+            },
+            {
+              "amount": "$500.00",
+              "fees": "$13.15",
+              "result": "$486.85"
+            },
+            {
+              "amount": "$1,000.00",
+              "fees": "$26.15",
+              "result": "$973.85"
+            },
+            {
+              "amount": "$2,500.00",
+              "fees": "$65.15",
+              "result": "$2,434.85"
+            },
+            {
+              "amount": "$5,000.00",
+              "fees": "$130.15",
+              "result": "$4,869.85"
+            }
+          ]
+        }
+      ],
+      "related_calculators": []
+    },
+    {
+      "id": "venmo",
+      "name": "Venmo",
+      "group": "payment-processor",
+      "schedules": [
+        {
+          "market": "US",
+          "currency": "USD",
+          "calculator_url": "https://sellerfeeclear.com/venmo-fee-calculator/",
+          "calculator_title": "Venmo Fee Calculator",
+          "source_name": "Venmo fees",
+          "official_sources": [
+            "https://venmo.com/legal/fees/"
+          ],
+          "fees": [
+            {
+              "fee": "Goods and services",
+              "applies_to": "Personal account",
+              "rate": "2.99%"
+            },
+            {
+              "fee": "Business profile",
+              "applies_to": "Standard",
+              "rate": "1.9% + $0.10"
+            },
+            {
+              "fee": "Tap to Pay",
+              "applies_to": "Business",
+              "rate": "2.29% + $0.09"
+            }
+          ],
+          "default_example_on_page": "Example: $100 Venmo business profile payment",
+          "worked_examples": [
+            {
+              "amount": "$50.00",
+              "fees": "$1.05",
+              "result": "$48.95"
+            },
+            {
+              "amount": "$100.00",
+              "fees": "$2.00",
+              "result": "$98.00"
+            }
+          ],
+          "precomputed_table": [
+            {
+              "amount": "$10.00",
+              "fees": "$0.29",
+              "result": "$9.71"
+            },
+            {
+              "amount": "$25.00",
+              "fees": "$0.58",
+              "result": "$24.42"
+            },
+            {
+              "amount": "$50.00",
+              "fees": "$1.05",
+              "result": "$48.95"
+            },
+            {
+              "amount": "$100.00",
+              "fees": "$2.00",
+              "result": "$98.00"
+            },
+            {
+              "amount": "$250.00",
+              "fees": "$4.85",
+              "result": "$245.15"
+            },
+            {
+              "amount": "$500.00",
+              "fees": "$9.60",
+              "result": "$490.40"
+            },
+            {
+              "amount": "$1,000.00",
+              "fees": "$19.10",
+              "result": "$980.90"
+            },
+            {
+              "amount": "$2,500.00",
+              "fees": "$47.60",
+              "result": "$2,452.40"
+            },
+            {
+              "amount": "$5,000.00",
+              "fees": "$95.10",
+              "result": "$4,904.90"
+            }
+          ]
+        }
+      ],
+      "related_calculators": []
+    },
+    {
+      "id": "wise",
+      "name": "Wise",
+      "group": "payment-processor",
+      "schedules": [
+        {
+          "market": "US",
+          "currency": "USD",
+          "calculator_url": "https://sellerfeeclear.com/wise-fee-calculator/",
+          "calculator_title": "Wise Fee Calculator",
+          "source_name": "Wise pricing",
+          "official_sources": [
+            "https://wise.com/us/pricing/"
+          ],
+          "fees": [],
+          "model_summary": "Models Wise's transparent low-cost transfer fee (fixed + % by corridor, ~0.33%-0.70%) vs PayPal's ~3-4% FX markup.",
+          "default_example_on_page": "Example: $1,000 transfer, $0.80 fixed + 0.43% variable",
+          "worked_examples": [
+            {
+              "amount": "$50.00",
+              "fees": "$1.02",
+              "result": "$48.98"
+            },
+            {
+              "amount": "$100.00",
+              "fees": "$1.23",
+              "result": "$98.77"
+            }
+          ],
+          "precomputed_table": [
+            {
+              "amount": "$10.00",
+              "fees": "$0.84",
+              "result": "$9.16"
+            },
+            {
+              "amount": "$25.00",
+              "fees": "$0.91",
+              "result": "$24.09"
+            },
+            {
+              "amount": "$50.00",
+              "fees": "$1.02",
+              "result": "$48.98"
+            },
+            {
+              "amount": "$100.00",
+              "fees": "$1.23",
+              "result": "$98.77"
+            },
+            {
+              "amount": "$250.00",
+              "fees": "$1.88",
+              "result": "$248.12"
+            },
+            {
+              "amount": "$500.00",
+              "fees": "$2.95",
+              "result": "$497.05"
+            },
+            {
+              "amount": "$1,000.00",
+              "fees": "$5.10",
+              "result": "$994.90"
+            },
+            {
+              "amount": "$2,500.00",
+              "fees": "$11.55",
+              "result": "$2,488.45"
+            },
+            {
+              "amount": "$5,000.00",
+              "fees": "$22.30",
+              "result": "$4,977.70"
+            }
+          ]
+        }
+      ],
+      "related_calculators": []
+    },
+    {
+      "id": "depop",
+      "name": "Depop",
+      "group": "marketplace",
+      "schedules": [
+        {
+          "market": "US",
+          "currency": "USD",
+          "calculator_url": "https://sellerfeeclear.com/depop-fee-calculator/",
+          "calculator_title": "Depop Fee Calculator",
+          "source_name": "Depop seller fees",
+          "official_sources": [
+            "https://depophelp.zendesk.com/hc/en-gb/articles/360001791127-Seller-fees-and-charges"
+          ],
+          "fees": [
+            {
+              "fee": "Selling fee",
+              "applies_to": "US sellers",
+              "rate": "0%"
+            },
+            {
+              "fee": "Payment processing",
+              "applies_to": "Item + shipping + tax",
+              "rate": "3.3% + $0.45"
+            },
+            {
+              "fee": "Boost",
+              "applies_to": "Optional",
+              "rate": "12%"
+            }
+          ],
+          "default_example_on_page": "Example: $40 Depop sale, no boost",
+          "worked_examples": [
+            {
+              "amount": "$50.00",
+              "fees": "$2.10",
+              "result": "$47.90"
+            },
+            {
+              "amount": "$100.00",
+              "fees": "$3.75",
+              "result": "$96.25"
+            }
+          ],
+          "precomputed_table": [
+            {
+              "amount": "$10.00",
+              "fees": "$0.78",
+              "result": "$9.22"
+            },
+            {
+              "amount": "$25.00",
+              "fees": "$1.28",
+              "result": "$23.72"
+            },
+            {
+              "amount": "$50.00",
+              "fees": "$2.10",
+              "result": "$47.90"
+            },
+            {
+              "amount": "$100.00",
+              "fees": "$3.75",
+              "result": "$96.25"
+            },
+            {
+              "amount": "$250.00",
+              "fees": "$8.70",
+              "result": "$241.30"
+            },
+            {
+              "amount": "$500.00",
+              "fees": "$16.95",
+              "result": "$483.05"
+            },
+            {
+              "amount": "$1,000.00",
+              "fees": "$33.45",
+              "result": "$966.55"
+            },
+            {
+              "amount": "$2,500.00",
+              "fees": "$82.95",
+              "result": "$2,417.05"
+            },
+            {
+              "amount": "$5,000.00",
+              "fees": "$165.45",
+              "result": "$4,834.55"
+            }
+          ]
+        },
+        {
+          "market": "AU",
+          "currency": "AUD",
+          "calculator_url": "https://sellerfeeclear.com/au/depop-fee-calculator/",
+          "calculator_title": "Depop Fee Calculator Australia",
+          "source_name": "Depop seller fees",
+          "official_sources": [
+            "https://depophelp.zendesk.com/hc/en-gb/articles/360001791127-Seller-fees-and-charges"
+          ],
+          "fees": [
+            {
+              "fee": "Selling fee",
+              "applies_to": "AU sellers",
+              "rate": "0%"
+            },
+            {
+              "fee": "Payment processing",
+              "applies_to": "Item + postage + tax",
+              "rate": "2.6% + A$0.30"
+            },
+            {
+              "fee": "Boost",
+              "applies_to": "Optional",
+              "rate": "8%"
+            }
+          ],
+          "default_example_on_page": "Example: A$40 Depop sale, no boost",
+          "worked_examples": [
+            {
+              "amount": "A$50.00",
+              "fees": "A$1.60",
+              "result": "A$48.40"
+            },
+            {
+              "amount": "A$100.00",
+              "fees": "A$2.90",
+              "result": "A$97.10"
+            }
+          ],
+          "precomputed_table": [
+            {
+              "amount": "A$10.00",
+              "fees": "A$0.56",
+              "result": "A$9.44"
+            },
+            {
+              "amount": "A$25.00",
+              "fees": "A$0.95",
+              "result": "A$24.05"
+            },
+            {
+              "amount": "A$50.00",
+              "fees": "A$1.60",
+              "result": "A$48.40"
+            },
+            {
+              "amount": "A$100.00",
+              "fees": "A$2.90",
+              "result": "A$97.10"
+            },
+            {
+              "amount": "A$250.00",
+              "fees": "A$6.80",
+              "result": "A$243.20"
+            },
+            {
+              "amount": "A$500.00",
+              "fees": "A$13.30",
+              "result": "A$486.70"
+            },
+            {
+              "amount": "A$1,000.00",
+              "fees": "A$26.30",
+              "result": "A$973.70"
+            },
+            {
+              "amount": "A$2,500.00",
+              "fees": "A$65.30",
+              "result": "A$2,434.70"
+            },
+            {
+              "amount": "A$5,000.00",
+              "fees": "A$130.30",
+              "result": "A$4,869.70"
+            }
+          ]
+        }
+      ],
+      "related_calculators": []
+    },
+    {
+      "id": "poshmark",
+      "name": "Poshmark",
+      "group": "marketplace",
+      "schedules": [
+        {
+          "market": "US",
+          "currency": "USD",
+          "calculator_url": "https://sellerfeeclear.com/poshmark-fee-calculator/",
+          "calculator_title": "Poshmark Fee Calculator",
+          "source_name": "Poshmark fee policy",
+          "official_sources": [
+            "https://poshmark.com/fee_policy"
+          ],
+          "fees": [
+            {
+              "fee": "Seller fee",
+              "applies_to": "Under $15",
+              "rate": "$2.95"
+            },
+            {
+              "fee": "Seller fee",
+              "applies_to": "$15 or more",
+              "rate": "20%"
+            }
+          ],
+          "default_example_on_page": "Example: $40 Poshmark sale",
+          "worked_examples": [
+            {
+              "amount": "$50.00",
+              "fees": "$10.00",
+              "result": "$40.00"
+            },
+            {
+              "amount": "$100.00",
+              "fees": "$20.00",
+              "result": "$80.00"
+            }
+          ],
+          "precomputed_table": [
+            {
+              "amount": "$10.00",
+              "fees": "$2.95",
+              "result": "$7.05"
+            },
+            {
+              "amount": "$25.00",
+              "fees": "$5.00",
+              "result": "$20.00"
+            },
+            {
+              "amount": "$50.00",
+              "fees": "$10.00",
+              "result": "$40.00"
+            },
+            {
+              "amount": "$100.00",
+              "fees": "$20.00",
+              "result": "$80.00"
+            },
+            {
+              "amount": "$250.00",
+              "fees": "$50.00",
+              "result": "$200.00"
+            },
+            {
+              "amount": "$500.00",
+              "fees": "$100.00",
+              "result": "$400.00"
+            },
+            {
+              "amount": "$1,000.00",
+              "fees": "$200.00",
+              "result": "$800.00"
+            },
+            {
+              "amount": "$2,500.00",
+              "fees": "$500.00",
+              "result": "$2,000.00"
+            },
+            {
+              "amount": "$5,000.00",
+              "fees": "$1,000.00",
+              "result": "$4,000.00"
+            }
+          ]
+        }
+      ],
+      "related_calculators": []
+    },
+    {
+      "id": "mercari",
+      "name": "Mercari",
+      "group": "marketplace",
+      "schedules": [
+        {
+          "market": "US",
+          "currency": "USD",
+          "calculator_url": "https://sellerfeeclear.com/mercari-fee-calculator/",
+          "calculator_title": "Mercari Fee Calculator",
+          "source_name": "Mercari selling fees",
+          "official_sources": [
+            "https://www.mercari.com/us/help_center/article/169/"
+          ],
+          "fees": [
+            {
+              "fee": "Selling fee",
+              "applies_to": "Item + buyer-paid shipping",
+              "rate": "10%"
+            },
+            {
+              "fee": "Seller processing",
+              "applies_to": "Current published listings",
+              "rate": "None"
+            }
+          ],
+          "default_example_on_page": "Example: $50 Mercari sale",
+          "worked_examples": [
+            {
+              "amount": "$50.00",
+              "fees": "$5.00",
+              "result": "$45.00"
+            },
+            {
+              "amount": "$100.00",
+              "fees": "$10.00",
+              "result": "$90.00"
+            }
+          ],
+          "precomputed_table": [
+            {
+              "amount": "$10.00",
+              "fees": "$1.00",
+              "result": "$9.00"
+            },
+            {
+              "amount": "$25.00",
+              "fees": "$2.50",
+              "result": "$22.50"
+            },
+            {
+              "amount": "$50.00",
+              "fees": "$5.00",
+              "result": "$45.00"
+            },
+            {
+              "amount": "$100.00",
+              "fees": "$10.00",
+              "result": "$90.00"
+            },
+            {
+              "amount": "$250.00",
+              "fees": "$25.00",
+              "result": "$225.00"
+            },
+            {
+              "amount": "$500.00",
+              "fees": "$50.00",
+              "result": "$450.00"
+            },
+            {
+              "amount": "$1,000.00",
+              "fees": "$100.00",
+              "result": "$900.00"
+            },
+            {
+              "amount": "$2,500.00",
+              "fees": "$250.00",
+              "result": "$2,250.00"
+            },
+            {
+              "amount": "$5,000.00",
+              "fees": "$500.00",
+              "result": "$4,500.00"
+            }
+          ]
+        }
+      ],
+      "related_calculators": []
+    },
+    {
+      "id": "whatnot",
+      "name": "Whatnot",
+      "group": "marketplace",
+      "schedules": [
+        {
+          "market": "US",
+          "currency": "USD",
+          "calculator_url": "https://sellerfeeclear.com/whatnot-fee-calculator/",
+          "calculator_title": "Whatnot Fee Calculator",
+          "source_name": "Whatnot seller fees",
+          "official_sources": [
+            "https://help.whatnot.com/hc/en-us/articles/4847069165965"
+          ],
+          "fees": [
+            {
+              "fee": "Commission",
+              "applies_to": "Item price only",
+              "rate": "From 8%, coins from 4%"
+            },
+            {
+              "fee": "Processing",
+              "applies_to": "Order total",
+              "rate": "2.9% + $0.30"
+            }
+          ],
+          "default_example_on_page": "Example: $50 Whatnot sale, standard commission",
+          "worked_examples": [
+            {
+              "amount": "$50.00",
+              "fees": "$5.75",
+              "result": "$44.25"
+            },
+            {
+              "amount": "$100.00",
+              "fees": "$11.20",
+              "result": "$88.80"
+            }
+          ],
+          "precomputed_table": [
+            {
+              "amount": "$10.00",
+              "fees": "$1.39",
+              "result": "$8.61"
+            },
+            {
+              "amount": "$25.00",
+              "fees": "$3.03",
+              "result": "$21.97"
+            },
+            {
+              "amount": "$50.00",
+              "fees": "$5.75",
+              "result": "$44.25"
+            },
+            {
+              "amount": "$100.00",
+              "fees": "$11.20",
+              "result": "$88.80"
+            },
+            {
+              "amount": "$250.00",
+              "fees": "$27.55",
+              "result": "$222.45"
+            },
+            {
+              "amount": "$500.00",
+              "fees": "$54.80",
+              "result": "$445.20"
+            },
+            {
+              "amount": "$1,000.00",
+              "fees": "$109.30",
+              "result": "$890.70"
+            },
+            {
+              "amount": "$2,500.00",
+              "fees": "$272.80",
+              "result": "$2,227.20"
+            },
+            {
+              "amount": "$5,000.00",
+              "fees": "$545.30",
+              "result": "$4,454.70"
+            }
+          ]
+        },
+        {
+          "market": "UK",
+          "currency": "GBP",
+          "calculator_url": "https://sellerfeeclear.com/uk/whatnot-fee-calculator/",
+          "calculator_title": "Whatnot Fee Calculator UK",
+          "source_name": "Whatnot seller fees",
+          "official_sources": [
+            "https://help.whatnot.com/hc/en-us/articles/4847069165965"
+          ],
+          "fees": [
+            {
+              "fee": "Commission",
+              "applies_to": "Item price only",
+              "rate": "From 6.67%, coins from 4%"
+            },
+            {
+              "fee": "Processing",
+              "applies_to": "Order total",
+              "rate": "2.42% + £0.25, plus VAT"
+            }
+          ],
+          "default_example_on_page": "Example: £50 Whatnot sale, standard commission",
+          "worked_examples": [
+            {
+              "amount": "£50.00",
+              "fees": "£5.76",
+              "result": "£44.24"
+            },
+            {
+              "amount": "£100.00",
+              "fees": "£11.21",
+              "result": "£88.79"
+            }
+          ],
+          "precomputed_table": [
+            {
+              "amount": "£10.00",
+              "fees": "£1.39",
+              "result": "£8.61"
+            },
+            {
+              "amount": "£25.00",
+              "fees": "£3.04",
+              "result": "£21.96"
+            },
+            {
+              "amount": "£50.00",
+              "fees": "£5.76",
+              "result": "£44.24"
+            },
+            {
+              "amount": "£100.00",
+              "fees": "£11.21",
+              "result": "£88.79"
+            },
+            {
+              "amount": "£250.00",
+              "fees": "£27.58",
+              "result": "£222.42"
+            },
+            {
+              "amount": "£500.00",
+              "fees": "£54.84",
+              "result": "£445.16"
+            },
+            {
+              "amount": "£1,000.00",
+              "fees": "£109.38",
+              "result": "£890.62"
+            },
+            {
+              "amount": "£2,500.00",
+              "fees": "£273.00",
+              "result": "£2,227.00"
+            },
+            {
+              "amount": "£5,000.00",
+              "fees": "£545.70",
+              "result": "£4,454.30"
+            }
+          ]
+        }
+      ],
+      "related_calculators": []
+    },
+    {
+      "id": "grailed",
+      "name": "Grailed",
+      "group": "marketplace",
+      "schedules": [
+        {
+          "market": "US",
+          "currency": "USD",
+          "calculator_url": "https://sellerfeeclear.com/grailed-fee-calculator/",
+          "calculator_title": "Grailed Fee Calculator",
+          "source_name": "Grailed fees",
+          "official_sources": [
+            "https://support.grailed.com/hc/en-us/articles/30282580172045-What-are-the-fees"
+          ],
+          "fees": [
+            {
+              "fee": "Commission",
+              "applies_to": "Under $120",
+              "rate": "6%, minimum $1.99"
+            },
+            {
+              "fee": "Commission",
+              "applies_to": "$120 or more",
+              "rate": "9%"
+            },
+            {
+              "fee": "Processing",
+              "applies_to": "US Stripe onboarded",
+              "rate": "3.49% + $0.49"
+            }
+          ],
+          "default_example_on_page": "Example: $80 Grailed sale with a Grailed Label",
+          "worked_examples": [
+            {
+              "amount": "$50.00",
+              "fees": "$5.24",
+              "result": "$44.76"
+            },
+            {
+              "amount": "$100.00",
+              "fees": "$9.98",
+              "result": "$90.02"
+            }
+          ],
+          "precomputed_table": [
+            {
+              "amount": "$10.00",
+              "fees": "$2.83",
+              "result": "$7.17"
+            },
+            {
+              "amount": "$25.00",
+              "fees": "$3.35",
+              "result": "$21.65"
+            },
+            {
+              "amount": "$50.00",
+              "fees": "$5.24",
+              "result": "$44.76"
+            },
+            {
+              "amount": "$100.00",
+              "fees": "$9.98",
+              "result": "$90.02"
+            },
+            {
+              "amount": "$250.00",
+              "fees": "$31.72",
+              "result": "$218.28"
+            },
+            {
+              "amount": "$500.00",
+              "fees": "$62.94",
+              "result": "$437.06"
+            },
+            {
+              "amount": "$1,000.00",
+              "fees": "$125.39",
+              "result": "$874.61"
+            },
+            {
+              "amount": "$2,500.00",
+              "fees": "$312.74",
+              "result": "$2,187.26"
+            },
+            {
+              "amount": "$5,000.00",
+              "fees": "$624.99",
+              "result": "$4,375.01"
+            }
+          ]
+        }
+      ],
+      "related_calculators": []
+    },
+    {
+      "id": "stockx",
+      "name": "StockX",
+      "group": "marketplace",
+      "schedules": [
+        {
+          "market": "US",
+          "currency": "USD",
+          "calculator_url": "https://sellerfeeclear.com/stockx-fee-calculator/",
+          "calculator_title": "StockX Fee Calculator",
+          "source_name": "StockX seller fees",
+          "official_sources": [
+            "https://stockx.com/help/articles/what-are-stockxs-fees-for-sellers"
+          ],
+          "fees": [
+            {
+              "fee": "Transaction",
+              "applies_to": "Level 1 to Level 5",
+              "rate": "9% down to 7%"
+            },
+            {
+              "fee": "Processing",
+              "applies_to": "Verified Marketplace",
+              "rate": "3%"
+            },
+            {
+              "fee": "Minimum seller fee",
+              "applies_to": "US",
+              "rate": "$5.00"
+            }
+          ],
+          "default_example_on_page": "Example: $200 StockX sale, Seller Level 1",
+          "worked_examples": [
+            {
+              "amount": "$50.00",
+              "fees": "$6.00",
+              "result": "$39.00"
+            },
+            {
+              "amount": "$100.00",
+              "fees": "$12.00",
+              "result": "$83.00"
+            }
+          ],
+          "precomputed_table": [
+            {
+              "amount": "$10.00",
+              "fees": "$5.00",
+              "result": "$0.00"
+            },
+            {
+              "amount": "$25.00",
+              "fees": "$5.00",
+              "result": "$15.00"
+            },
+            {
+              "amount": "$50.00",
+              "fees": "$6.00",
+              "result": "$39.00"
+            },
+            {
+              "amount": "$100.00",
+              "fees": "$12.00",
+              "result": "$83.00"
+            },
+            {
+              "amount": "$250.00",
+              "fees": "$30.00",
+              "result": "$215.00"
+            },
+            {
+              "amount": "$500.00",
+              "fees": "$60.00",
+              "result": "$435.00"
+            },
+            {
+              "amount": "$1,000.00",
+              "fees": "$120.00",
+              "result": "$875.00"
+            },
+            {
+              "amount": "$2,500.00",
+              "fees": "$300.00",
+              "result": "$2,195.00"
+            },
+            {
+              "amount": "$5,000.00",
+              "fees": "$600.00",
+              "result": "$4,395.00"
+            }
+          ]
+        }
+      ],
+      "related_calculators": []
+    },
+    {
+      "id": "goat",
+      "name": "GOAT",
+      "group": "marketplace",
+      "schedules": [
+        {
+          "market": "US",
+          "currency": "USD",
+          "calculator_url": "https://sellerfeeclear.com/goat-fee-calculator/",
+          "calculator_title": "GOAT Fee Calculator",
+          "source_name": "GOAT commissions",
+          "official_sources": [
+            "https://support.goat.com/hc/en-us/articles/115004770888-What-are-the-commissions-for-selling-on-GOAT"
+          ],
+          "fees": [
+            {
+              "fee": "Commission",
+              "applies_to": "Good standing",
+              "rate": "9.5%"
+            },
+            {
+              "fee": "Seller fee",
+              "applies_to": "US prepaid label",
+              "rate": "$5.00"
+            },
+            {
+              "fee": "Cash out",
+              "applies_to": "Standard",
+              "rate": "2.9%"
+            }
+          ],
+          "default_example_on_page": "Example: $200 GOAT sale, good standing, prepaid label, cash out",
+          "worked_examples": [
+            {
+              "amount": "$50.00",
+              "fees": "$10.92",
+              "result": "$39.08"
+            },
+            {
+              "amount": "$100.00",
+              "fees": "$16.98",
+              "result": "$83.02"
+            }
+          ],
+          "precomputed_table": [
+            {
+              "amount": "$10.00",
+              "fees": "$6.07",
+              "result": "$3.93"
+            },
+            {
+              "amount": "$25.00",
+              "fees": "$7.89",
+              "result": "$17.11"
+            },
+            {
+              "amount": "$50.00",
+              "fees": "$10.92",
+              "result": "$39.08"
+            },
+            {
+              "amount": "$100.00",
+              "fees": "$16.98",
+              "result": "$83.02"
+            },
+            {
+              "amount": "$250.00",
+              "fees": "$35.17",
+              "result": "$214.83"
+            },
+            {
+              "amount": "$500.00",
+              "fees": "$65.48",
+              "result": "$434.52"
+            },
+            {
+              "amount": "$1,000.00",
+              "fees": "$126.10",
+              "result": "$873.90"
+            },
+            {
+              "amount": "$2,500.00",
+              "fees": "$307.97",
+              "result": "$2,192.03"
+            },
+            {
+              "amount": "$5,000.00",
+              "fees": "$611.08",
+              "result": "$4,388.92"
+            }
+          ]
+        }
+      ],
+      "related_calculators": []
+    },
+    {
+      "id": "reverb",
+      "name": "Reverb",
+      "group": "marketplace",
+      "schedules": [
+        {
+          "market": "US",
+          "currency": "USD",
+          "calculator_url": "https://sellerfeeclear.com/reverb-fee-calculator/",
+          "calculator_title": "Reverb Fee Calculator",
+          "source_name": "Reverb selling fees",
+          "official_sources": [
+            "https://help.reverb.com/hc/en-us/articles/40917652290843-What-fees-will-I-pay-for-selling-on-Reverb"
+          ],
+          "fees": [
+            {
+              "fee": "Selling fee",
+              "applies_to": "Sale including shipping",
+              "rate": "5%, min $0.50, max $500"
+            },
+            {
+              "fee": "Processing",
+              "applies_to": "Order including tax",
+              "rate": "3.19% + $0.49"
+            }
+          ],
+          "default_example_on_page": "Example: $500 Reverb sale",
+          "worked_examples": [
+            {
+              "amount": "$50.00",
+              "fees": "$4.59",
+              "result": "$45.41"
+            },
+            {
+              "amount": "$100.00",
+              "fees": "$8.68",
+              "result": "$91.32"
+            }
+          ],
+          "precomputed_table": [
+            {
+              "amount": "$10.00",
+              "fees": "$1.31",
+              "result": "$8.69"
+            },
+            {
+              "amount": "$25.00",
+              "fees": "$2.54",
+              "result": "$22.46"
+            },
+            {
+              "amount": "$50.00",
+              "fees": "$4.59",
+              "result": "$45.41"
+            },
+            {
+              "amount": "$100.00",
+              "fees": "$8.68",
+              "result": "$91.32"
+            },
+            {
+              "amount": "$250.00",
+              "fees": "$20.97",
+              "result": "$229.03"
+            },
+            {
+              "amount": "$500.00",
+              "fees": "$41.44",
+              "result": "$458.56"
+            },
+            {
+              "amount": "$1,000.00",
+              "fees": "$82.39",
+              "result": "$917.61"
+            },
+            {
+              "amount": "$2,500.00",
+              "fees": "$205.24",
+              "result": "$2,294.76"
+            },
+            {
+              "amount": "$5,000.00",
+              "fees": "$409.99",
+              "result": "$4,590.01"
+            }
+          ]
+        }
+      ],
+      "related_calculators": []
+    },
+    {
+      "id": "discogs",
+      "name": "Discogs",
+      "group": "marketplace",
+      "schedules": [
+        {
+          "market": "US",
+          "currency": "USD",
+          "calculator_url": "https://sellerfeeclear.com/discogs-fee-calculator/",
+          "calculator_title": "Discogs Fee Calculator",
+          "source_name": "Discogs selling fees",
+          "official_sources": [
+            "https://support.discogs.com/hc/en-us/articles/360007521674-What-Are-The-Fees-For-Selling-On-Discogs-"
+          ],
+          "fees": [
+            {
+              "fee": "Selling fee",
+              "applies_to": "Item + shipping",
+              "rate": "9%, min $0.10, max $150"
+            },
+            {
+              "fee": "PayPal",
+              "applies_to": "Optional",
+              "rate": "PayPal Checkout rates"
+            }
+          ],
+          "default_example_on_page": "Example: $25 Discogs sale with PayPal Checkout",
+          "worked_examples": [
+            {
+              "amount": "$50.00",
+              "fees": "$6.74",
+              "result": "$43.26"
+            },
+            {
+              "amount": "$100.00",
+              "fees": "$12.98",
+              "result": "$87.02"
+            }
+          ],
+          "precomputed_table": [
+            {
+              "amount": "$10.00",
+              "fees": "$1.74",
+              "result": "$8.26"
+            },
+            {
+              "amount": "$25.00",
+              "fees": "$3.61",
+              "result": "$21.39"
+            },
+            {
+              "amount": "$50.00",
+              "fees": "$6.74",
+              "result": "$43.26"
+            },
+            {
+              "amount": "$100.00",
+              "fees": "$12.98",
+              "result": "$87.02"
+            },
+            {
+              "amount": "$250.00",
+              "fees": "$31.72",
+              "result": "$218.28"
+            },
+            {
+              "amount": "$500.00",
+              "fees": "$62.94",
+              "result": "$437.06"
+            },
+            {
+              "amount": "$1,000.00",
+              "fees": "$125.39",
+              "result": "$874.61"
+            },
+            {
+              "amount": "$2,500.00",
+              "fees": "$237.74",
+              "result": "$2,262.26"
+            },
+            {
+              "amount": "$5,000.00",
+              "fees": "$324.99",
+              "result": "$4,675.01"
+            }
+          ]
+        }
+      ],
+      "related_calculators": []
+    },
+    {
+      "id": "tcgplayer",
+      "name": "TCGplayer",
+      "group": "marketplace",
+      "schedules": [
+        {
+          "market": "US",
+          "currency": "USD",
+          "calculator_url": "https://sellerfeeclear.com/tcgplayer-fee-calculator/",
+          "calculator_title": "TCGplayer Fee Calculator",
+          "source_name": "TCGplayer seller fees",
+          "official_sources": [
+            "https://seller.tcgplayer.com/fees"
+          ],
+          "fees": [],
+          "model_summary": "Applies 10.25% marketplace commission (capped at $50/item) + 2.5% + $0.30 payment processing + TCGplayer Direct option + envelope shipping.",
+          "default_example_on_page": "Example: $25 card, marketplace + processing, envelope shipping $1.20",
+          "worked_examples": [
+            {
+              "amount": "$50.00",
+              "fees": "$6.68",
+              "result": "$42.12"
+            },
+            {
+              "amount": "$100.00",
+              "fees": "$13.05",
+              "result": "$85.75"
+            }
+          ],
+          "precomputed_table": [
+            {
+              "amount": "$10.00",
+              "fees": "$1.58",
+              "result": "$7.22"
+            },
+            {
+              "amount": "$25.00",
+              "fees": "$3.49",
+              "result": "$20.31"
+            },
+            {
+              "amount": "$50.00",
+              "fees": "$6.68",
+              "result": "$42.12"
+            },
+            {
+              "amount": "$100.00",
+              "fees": "$13.05",
+              "result": "$85.75"
+            },
+            {
+              "amount": "$250.00",
+              "fees": "$32.18",
+              "result": "$216.62"
+            },
+            {
+              "amount": "$500.00",
+              "fees": "$62.80",
+              "result": "$436.00"
+            },
+            {
+              "amount": "$1,000.00",
+              "fees": "$75.30",
+              "result": "$923.50"
+            },
+            {
+              "amount": "$2,500.00",
+              "fees": "$112.80",
+              "result": "$2,386.00"
+            },
+            {
+              "amount": "$5,000.00",
+              "fees": "$175.30",
+              "result": "$4,823.50"
+            }
+          ]
+        }
+      ],
+      "related_calculators": []
+    },
+    {
+      "id": "tiktok-shop",
+      "name": "TikTok Shop",
+      "group": "marketplace",
+      "schedules": [
+        {
+          "market": "US",
+          "currency": "USD",
+          "calculator_url": "https://sellerfeeclear.com/tiktok-shop-fee-calculator/",
+          "calculator_title": "TikTok Shop Fee Calculator",
+          "source_name": "TikTok Shop referral fees",
+          "official_sources": [
+            "https://seller-us.tiktok.com/university/essay?knowledge_id=5988482086864682&lang=en"
+          ],
+          "fees": [
+            {
+              "fee": "Referral",
+              "applies_to": "Most categories",
+              "rate": "6%"
+            },
+            {
+              "fee": "Referral",
+              "applies_to": "Reduced categories",
+              "rate": "5%"
+            }
+          ],
+          "default_example_on_page": "Example: $50 TikTok Shop order, standard 6% referral",
+          "worked_examples": [
+            {
+              "amount": "$50.00",
+              "fees": "$3.00",
+              "result": "$47.00"
+            },
+            {
+              "amount": "$100.00",
+              "fees": "$6.00",
+              "result": "$94.00"
+            }
+          ],
+          "precomputed_table": [
+            {
+              "amount": "$10.00",
+              "fees": "$0.60",
+              "result": "$9.40"
+            },
+            {
+              "amount": "$25.00",
+              "fees": "$1.50",
+              "result": "$23.50"
+            },
+            {
+              "amount": "$50.00",
+              "fees": "$3.00",
+              "result": "$47.00"
+            },
+            {
+              "amount": "$100.00",
+              "fees": "$6.00",
+              "result": "$94.00"
+            },
+            {
+              "amount": "$250.00",
+              "fees": "$15.00",
+              "result": "$235.00"
+            },
+            {
+              "amount": "$500.00",
+              "fees": "$30.00",
+              "result": "$470.00"
+            },
+            {
+              "amount": "$1,000.00",
+              "fees": "$60.00",
+              "result": "$940.00"
+            },
+            {
+              "amount": "$2,500.00",
+              "fees": "$150.00",
+              "result": "$2,350.00"
+            },
+            {
+              "amount": "$5,000.00",
+              "fees": "$300.00",
+              "result": "$4,700.00"
+            }
+          ]
+        }
+      ],
+      "related_calculators": []
+    },
+    {
+      "id": "facebook-marketplace",
+      "name": "Facebook Marketplace",
+      "group": "marketplace",
+      "schedules": [
+        {
+          "market": "US",
+          "currency": "USD",
+          "calculator_url": "https://sellerfeeclear.com/facebook-marketplace-fee-calculator/",
+          "calculator_title": "Facebook Marketplace Fee Calculator",
+          "source_name": "Facebook Marketplace selling fees",
+          "official_sources": [
+            "https://www.facebook.com/help/449101635835192"
+          ],
+          "fees": [],
+          "model_summary": "Applies Facebook Marketplace's 10% selling fee ($0.80 minimum) on shipped orders vs 0% on local pickup.",
+          "default_example_on_page": "Example: $40 shipped order, $6 shipping",
+          "worked_examples": [
+            {
+              "amount": "$50.00",
+              "fees": "$5.00",
+              "result": "$39.00"
+            },
+            {
+              "amount": "$100.00",
+              "fees": "$10.00",
+              "result": "$84.00"
+            }
+          ],
+          "precomputed_table": [
+            {
+              "amount": "$10.00",
+              "fees": "$1.00",
+              "result": "$3.00"
+            },
+            {
+              "amount": "$25.00",
+              "fees": "$2.50",
+              "result": "$16.50"
+            },
+            {
+              "amount": "$50.00",
+              "fees": "$5.00",
+              "result": "$39.00"
+            },
+            {
+              "amount": "$100.00",
+              "fees": "$10.00",
+              "result": "$84.00"
+            },
+            {
+              "amount": "$250.00",
+              "fees": "$25.00",
+              "result": "$219.00"
+            },
+            {
+              "amount": "$500.00",
+              "fees": "$50.00",
+              "result": "$444.00"
+            },
+            {
+              "amount": "$1,000.00",
+              "fees": "$100.00",
+              "result": "$894.00"
+            },
+            {
+              "amount": "$2,500.00",
+              "fees": "$250.00",
+              "result": "$2,244.00"
+            },
+            {
+              "amount": "$5,000.00",
+              "fees": "$500.00",
+              "result": "$4,494.00"
+            }
+          ]
+        }
+      ],
+      "related_calculators": []
+    },
+    {
+      "id": "vinted",
+      "name": "Vinted",
+      "group": "marketplace",
+      "schedules": [
+        {
+          "market": "UK",
+          "currency": "GBP",
+          "calculator_url": "https://sellerfeeclear.com/uk/vinted-fee-calculator/",
+          "calculator_title": "Vinted UK Fee Calculator",
+          "source_name": "Vinted UK fees",
+          "official_sources": [
+            "https://www.vinted.co.uk/help/342"
+          ],
+          "fees": [
+            {
+              "fee": "Seller commission",
+              "applies_to": "UK",
+              "rate": "0%"
+            },
+            {
+              "fee": "Buyer Protection",
+              "applies_to": "Buyer pays",
+              "rate": "5% + £0.70"
+            }
+          ],
+          "default_example_on_page": "Example: £25 sale, no bump",
+          "worked_examples": [
+            {
+              "amount": "£50.00",
+              "fees": "£0.00",
+              "result": "£50.00"
+            },
+            {
+              "amount": "£100.00",
+              "fees": "£0.00",
+              "result": "£100.00"
+            }
+          ],
+          "precomputed_table": [
+            {
+              "amount": "£10.00",
+              "fees": "£0.00",
+              "result": "£10.00"
+            },
+            {
+              "amount": "£25.00",
+              "fees": "£0.00",
+              "result": "£25.00"
+            },
+            {
+              "amount": "£50.00",
+              "fees": "£0.00",
+              "result": "£50.00"
+            },
+            {
+              "amount": "£100.00",
+              "fees": "£0.00",
+              "result": "£100.00"
+            },
+            {
+              "amount": "£250.00",
+              "fees": "£0.00",
+              "result": "£250.00"
+            },
+            {
+              "amount": "£500.00",
+              "fees": "£0.00",
+              "result": "£500.00"
+            },
+            {
+              "amount": "£1,000.00",
+              "fees": "£0.00",
+              "result": "£1,000.00"
+            },
+            {
+              "amount": "£2,500.00",
+              "fees": "£0.00",
+              "result": "£2,500.00"
+            },
+            {
+              "amount": "£5,000.00",
+              "fees": "£0.00",
+              "result": "£5,000.00"
+            }
+          ]
+        }
+      ],
+      "related_calculators": []
+    },
+    {
+      "id": "upwork",
+      "name": "Upwork",
+      "group": "freelance-creator",
+      "schedules": [
+        {
+          "market": "US",
+          "currency": "USD",
+          "calculator_url": "https://sellerfeeclear.com/upwork-fee-calculator/",
+          "calculator_title": "Upwork Fee Calculator",
+          "source_name": "Upwork fees",
+          "official_sources": [
+            "https://www.upwork.com/legal#fees"
+          ],
+          "fees": [],
+          "model_summary": "Calculates Upwork's freelancer service fee (default 10%, adjustable 0-15%) + Connects cost + reverse gross-up bid calculator.",
+          "default_example_on_page": "Example: $1,000 contract, 10% service fee, $3 Connects, $800 target net",
+          "worked_examples": [
+            {
+              "amount": "$50.00",
+              "fees": "$5.00",
+              "result": "$42.00"
+            },
+            {
+              "amount": "$100.00",
+              "fees": "$10.00",
+              "result": "$87.00"
+            }
+          ],
+          "precomputed_table": [
+            {
+              "amount": "$10.00",
+              "fees": "$1.00",
+              "result": "$6.00"
+            },
+            {
+              "amount": "$25.00",
+              "fees": "$2.50",
+              "result": "$19.50"
+            },
+            {
+              "amount": "$50.00",
+              "fees": "$5.00",
+              "result": "$42.00"
+            },
+            {
+              "amount": "$100.00",
+              "fees": "$10.00",
+              "result": "$87.00"
+            },
+            {
+              "amount": "$250.00",
+              "fees": "$25.00",
+              "result": "$222.00"
+            },
+            {
+              "amount": "$500.00",
+              "fees": "$50.00",
+              "result": "$447.00"
+            },
+            {
+              "amount": "$1,000.00",
+              "fees": "$100.00",
+              "result": "$897.00"
+            },
+            {
+              "amount": "$2,500.00",
+              "fees": "$250.00",
+              "result": "$2,247.00"
+            },
+            {
+              "amount": "$5,000.00",
+              "fees": "$500.00",
+              "result": "$4,497.00"
+            }
+          ]
+        }
+      ],
+      "related_calculators": []
+    },
+    {
+      "id": "fiverr",
+      "name": "Fiverr",
+      "group": "freelance-creator",
+      "schedules": [
+        {
+          "market": "US",
+          "currency": "USD",
+          "calculator_url": "https://sellerfeeclear.com/fiverr-fee-calculator/",
+          "calculator_title": "Fiverr Fee Calculator",
+          "source_name": "Fiverr payment terms",
+          "official_sources": [
+            "https://www.fiverr.com/legal-portal/legal-terms/payment-terms-of-service"
+          ],
+          "fees": [],
+          "model_summary": "Applies flat 20% seller deduction (including on buyer tips) and reverse formula List Price = Target Net / 0.80.",
+          "default_example_on_page": "Example: $100 gig plus $10 tip, 20% seller cut, $80 target net",
+          "worked_examples": [
+            {
+              "amount": "$50.00",
+              "fees": "$12.00",
+              "result": "$48.00"
+            },
+            {
+              "amount": "$100.00",
+              "fees": "$22.00",
+              "result": "$88.00"
+            }
+          ],
+          "precomputed_table": [
+            {
+              "amount": "$10.00",
+              "fees": "$4.00",
+              "result": "$16.00"
+            },
+            {
+              "amount": "$25.00",
+              "fees": "$7.00",
+              "result": "$28.00"
+            },
+            {
+              "amount": "$50.00",
+              "fees": "$12.00",
+              "result": "$48.00"
+            },
+            {
+              "amount": "$100.00",
+              "fees": "$22.00",
+              "result": "$88.00"
+            },
+            {
+              "amount": "$250.00",
+              "fees": "$52.00",
+              "result": "$208.00"
+            },
+            {
+              "amount": "$500.00",
+              "fees": "$102.00",
+              "result": "$408.00"
+            },
+            {
+              "amount": "$1,000.00",
+              "fees": "$202.00",
+              "result": "$808.00"
+            },
+            {
+              "amount": "$2,500.00",
+              "fees": "$502.00",
+              "result": "$2,008.00"
+            },
+            {
+              "amount": "$5,000.00",
+              "fees": "$1,002.00",
+              "result": "$4,008.00"
+            }
+          ]
+        }
+      ],
+      "related_calculators": []
+    },
+    {
+      "id": "gumroad",
+      "name": "Gumroad",
+      "group": "freelance-creator",
+      "schedules": [
+        {
+          "market": "US",
+          "currency": "USD",
+          "calculator_url": "https://sellerfeeclear.com/gumroad-fee-calculator/",
+          "calculator_title": "Gumroad Fee Calculator",
+          "source_name": "Gumroad pricing",
+          "official_sources": [
+            "https://gumroad.com/pricing"
+          ],
+          "fees": [],
+          "model_summary": "Models Gumroad's 10% + $0.50 direct sale fee + Stripe/PayPal processing vs 30% Gumroad Discover marketplace fee.",
+          "default_example_on_page": "Example: $29 direct sale, 10% + $0.50 plus card processing",
+          "worked_examples": [
+            {
+              "amount": "$50.00",
+              "fees": "$7.25",
+              "result": "$42.75"
+            },
+            {
+              "amount": "$100.00",
+              "fees": "$13.70",
+              "result": "$86.30"
+            }
+          ],
+          "precomputed_table": [
+            {
+              "amount": "$10.00",
+              "fees": "$2.09",
+              "result": "$7.91"
+            },
+            {
+              "amount": "$25.00",
+              "fees": "$4.03",
+              "result": "$20.97"
+            },
+            {
+              "amount": "$50.00",
+              "fees": "$7.25",
+              "result": "$42.75"
+            },
+            {
+              "amount": "$100.00",
+              "fees": "$13.70",
+              "result": "$86.30"
+            },
+            {
+              "amount": "$250.00",
+              "fees": "$33.05",
+              "result": "$216.95"
+            },
+            {
+              "amount": "$500.00",
+              "fees": "$65.30",
+              "result": "$434.70"
+            },
+            {
+              "amount": "$1,000.00",
+              "fees": "$129.80",
+              "result": "$870.20"
+            },
+            {
+              "amount": "$2,500.00",
+              "fees": "$323.30",
+              "result": "$2,176.70"
+            },
+            {
+              "amount": "$5,000.00",
+              "fees": "$645.80",
+              "result": "$4,354.20"
+            }
+          ]
+        }
+      ],
+      "related_calculators": []
+    },
+    {
+      "id": "patreon",
+      "name": "Patreon",
+      "group": "freelance-creator",
+      "schedules": [
+        {
+          "market": "US",
+          "currency": "USD",
+          "calculator_url": "https://sellerfeeclear.com/patreon-fee-calculator/",
+          "calculator_title": "Patreon Fee Calculator",
+          "source_name": "Patreon fees",
+          "official_sources": [
+            "https://support.patreon.com/hc/en-us/articles/11111747095181"
+          ],
+          "fees": [],
+          "model_summary": "Models Patreon's 10% platform fee (legacy 8%/12% toggle) + standard (2.9%+$0.30) vs micropayment (5%+$0.10) + Apple 30% iOS in-app fee warning.",
+          "default_example_on_page": "Example: $10 pledge, 10% platform fee, standard processing",
+          "worked_examples": [
+            {
+              "amount": "$50.00",
+              "fees": "$6.75",
+              "result": "$43.00"
+            },
+            {
+              "amount": "$100.00",
+              "fees": "$13.20",
+              "result": "$86.55"
+            }
+          ],
+          "precomputed_table": [
+            {
+              "amount": "$10.00",
+              "fees": "$1.59",
+              "result": "$8.16"
+            },
+            {
+              "amount": "$25.00",
+              "fees": "$3.53",
+              "result": "$21.22"
+            },
+            {
+              "amount": "$50.00",
+              "fees": "$6.75",
+              "result": "$43.00"
+            },
+            {
+              "amount": "$100.00",
+              "fees": "$13.20",
+              "result": "$86.55"
+            },
+            {
+              "amount": "$250.00",
+              "fees": "$32.55",
+              "result": "$217.20"
+            },
+            {
+              "amount": "$500.00",
+              "fees": "$64.80",
+              "result": "$434.95"
+            },
+            {
+              "amount": "$1,000.00",
+              "fees": "$129.30",
+              "result": "$870.45"
+            },
+            {
+              "amount": "$2,500.00",
+              "fees": "$322.80",
+              "result": "$2,176.95"
+            },
+            {
+              "amount": "$5,000.00",
+              "fees": "$645.30",
+              "result": "$4,354.45"
+            }
+          ]
+        }
+      ],
+      "related_calculators": []
+    },
+    {
+      "id": "amazon-kdp",
+      "name": "Amazon KDP",
+      "group": "freelance-creator",
+      "schedules": [
+        {
+          "market": "US",
+          "currency": "USD",
+          "calculator_url": "https://sellerfeeclear.com/amazon-kdp-royalty-calculator/",
+          "calculator_title": "Amazon KDP Royalty Calculator",
+          "source_name": "Amazon KDP royalties",
+          "official_sources": [
+            "https://kdp.amazon.com/help/topic/G200634560"
+          ],
+          "fees": [],
+          "model_summary": "Models KDP 70% ($2.99-$9.99 minus $0.15/MB delivery) vs 35% eBook tiers and 60% paperback/hardcover minus per-page print cost.",
+          "default_example_on_page": "Example: $4.99 Kindle ebook, 70% royalty, 1 MB file",
+          "worked_examples": [
+            {
+              "amount": "$50.00",
+              "fees": "$15.15",
+              "result": "$34.85"
+            },
+            {
+              "amount": "$100.00",
+              "fees": "$30.15",
+              "result": "$69.85"
+            }
+          ],
+          "precomputed_table": [
+            {
+              "amount": "$10.00",
+              "fees": "$3.15",
+              "result": "$6.85"
+            },
+            {
+              "amount": "$25.00",
+              "fees": "$7.65",
+              "result": "$17.35"
+            },
+            {
+              "amount": "$50.00",
+              "fees": "$15.15",
+              "result": "$34.85"
+            },
+            {
+              "amount": "$100.00",
+              "fees": "$30.15",
+              "result": "$69.85"
+            },
+            {
+              "amount": "$250.00",
+              "fees": "$75.15",
+              "result": "$174.85"
+            },
+            {
+              "amount": "$500.00",
+              "fees": "$150.15",
+              "result": "$349.85"
+            },
+            {
+              "amount": "$1,000.00",
+              "fees": "$300.15",
+              "result": "$699.85"
+            },
+            {
+              "amount": "$2,500.00",
+              "fees": "$750.15",
+              "result": "$1,749.85"
+            },
+            {
+              "amount": "$5,000.00",
+              "fees": "$1,500.15",
+              "result": "$3,499.85"
+            }
+          ]
+        }
+      ],
+      "related_calculators": []
+    },
+    {
+      "id": "steam",
+      "name": "Steam",
+      "group": "freelance-creator",
+      "schedules": [
+        {
+          "market": "US",
+          "currency": "USD",
+          "calculator_url": "https://sellerfeeclear.com/steam-revenue-calculator/",
+          "calculator_title": "Steam Revenue Calculator",
+          "source_name": "Steam revenue share",
+          "official_sources": [
+            "https://partner.steamgames.com/doc/finance/payments_salesreporting"
+          ],
+          "fees": [],
+          "model_summary": "Models Steam's 30% cut (<$10M), 25% ($10M-$50M), 20% (>$50M) + ~10% regional VAT/tax + ~8% refund rate + optional 5% Unreal royalty.",
+          "default_example_on_page": "Example: $20 game, 1,000 copies, 30% Steam cut, 8% refunds",
+          "worked_examples": [
+            {
+              "amount": "$50.00",
+              "fees": "$21,020.00",
+              "result": "$28,980.00"
+            },
+            {
+              "amount": "$100.00",
+              "fees": "$42,040.00",
+              "result": "$57,960.00"
+            }
+          ],
+          "precomputed_table": [
+            {
+              "amount": "$10.00",
+              "fees": "$4,204.00",
+              "result": "$5,796.00"
+            },
+            {
+              "amount": "$25.00",
+              "fees": "$10,510.00",
+              "result": "$14,490.00"
+            },
+            {
+              "amount": "$50.00",
+              "fees": "$21,020.00",
+              "result": "$28,980.00"
+            },
+            {
+              "amount": "$100.00",
+              "fees": "$42,040.00",
+              "result": "$57,960.00"
+            },
+            {
+              "amount": "$250.00",
+              "fees": "$105,100.00",
+              "result": "$144,900.00"
+            },
+            {
+              "amount": "$500.00",
+              "fees": "$210,200.00",
+              "result": "$289,800.00"
+            },
+            {
+              "amount": "$1,000.00",
+              "fees": "$420,400.00",
+              "result": "$579,600.00"
+            },
+            {
+              "amount": "$2,500.00",
+              "fees": "$1,051,000.00",
+              "result": "$1,449,000.00"
+            },
+            {
+              "amount": "$5,000.00",
+              "fees": "$2,102,000.00",
+              "result": "$2,898,000.00"
+            }
+          ]
+        }
+      ],
+      "related_calculators": []
+    },
+    {
+      "id": "airbnb",
+      "name": "Airbnb",
+      "group": "hosting-events-tickets",
+      "schedules": [
+        {
+          "market": "US",
+          "currency": "USD",
+          "calculator_url": "https://sellerfeeclear.com/airbnb-host-fee-calculator/",
+          "calculator_title": "Airbnb Host Fee Calculator",
+          "source_name": "Airbnb host fees",
+          "official_sources": [
+            "https://www.airbnb.com/help/article/1857"
+          ],
+          "fees": [
+            {
+              "fee": "Split-fee host",
+              "applies_to": "Host share",
+              "rate": "3%"
+            },
+            {
+              "fee": "Split-fee guest",
+              "applies_to": "Guest share",
+              "rate": "About 14.1%"
+            },
+            {
+              "fee": "Host-only",
+              "applies_to": "PMS-connected",
+              "rate": "14% to 16%"
+            }
+          ],
+          "default_example_on_page": "Example: $150 nightly, $75 cleaning, 3 nights, split-fee",
+          "worked_examples": [
+            {
+              "amount": "$50.00",
+              "fees": "$6.75",
+              "result": "$218.25"
+            },
+            {
+              "amount": "$100.00",
+              "fees": "$11.25",
+              "result": "$363.75"
+            }
+          ],
+          "precomputed_table": [
+            {
+              "amount": "$10.00",
+              "fees": "$3.15",
+              "result": "$101.85"
+            },
+            {
+              "amount": "$25.00",
+              "fees": "$4.50",
+              "result": "$145.50"
+            },
+            {
+              "amount": "$50.00",
+              "fees": "$6.75",
+              "result": "$218.25"
+            },
+            {
+              "amount": "$100.00",
+              "fees": "$11.25",
+              "result": "$363.75"
+            },
+            {
+              "amount": "$250.00",
+              "fees": "$24.75",
+              "result": "$800.25"
+            },
+            {
+              "amount": "$500.00",
+              "fees": "$47.25",
+              "result": "$1,527.75"
+            },
+            {
+              "amount": "$1,000.00",
+              "fees": "$92.25",
+              "result": "$2,982.75"
+            },
+            {
+              "amount": "$2,500.00",
+              "fees": "$227.25",
+              "result": "$7,347.75"
+            },
+            {
+              "amount": "$5,000.00",
+              "fees": "$452.25",
+              "result": "$14,622.75"
+            }
+          ]
+        }
+      ],
+      "related_calculators": [
+        {
+          "title": "Airbnb Profit Calculator",
+          "url": "https://sellerfeeclear.com/airbnb-profit-calculator/",
+          "market": "US",
+          "currency": "USD"
+        }
+      ]
+    },
+    {
+      "id": "eventbrite",
+      "name": "Eventbrite",
+      "group": "hosting-events-tickets",
+      "schedules": [
+        {
+          "market": "US",
+          "currency": "USD",
+          "calculator_url": "https://sellerfeeclear.com/eventbrite-fee-calculator/",
+          "calculator_title": "Eventbrite Fee Calculator",
+          "source_name": "Eventbrite fees",
+          "official_sources": [
+            "https://www.eventbrite.com/help/en-us/articles/755615/how-much-does-it-cost-to-use-eventbrite/"
+          ],
+          "fees": [
+            {
+              "fee": "Ticketing",
+              "applies_to": "Paid tickets",
+              "rate": "3.7% + $1.79"
+            },
+            {
+              "fee": "Payment processing",
+              "applies_to": "Paid tickets",
+              "rate": "2.9%"
+            }
+          ],
+          "default_example_on_page": "Example: $50 ticket, fees absorbed",
+          "worked_examples": [
+            {
+              "amount": "$50.00",
+              "fees": "$5.09",
+              "result": "$44.91"
+            },
+            {
+              "amount": "$100.00",
+              "fees": "$8.39",
+              "result": "$91.61"
+            }
+          ],
+          "precomputed_table": [
+            {
+              "amount": "$10.00",
+              "fees": "$2.45",
+              "result": "$7.55"
+            },
+            {
+              "amount": "$25.00",
+              "fees": "$3.45",
+              "result": "$21.55"
+            },
+            {
+              "amount": "$50.00",
+              "fees": "$5.09",
+              "result": "$44.91"
+            },
+            {
+              "amount": "$100.00",
+              "fees": "$8.39",
+              "result": "$91.61"
+            },
+            {
+              "amount": "$250.00",
+              "fees": "$18.29",
+              "result": "$231.71"
+            },
+            {
+              "amount": "$500.00",
+              "fees": "$34.79",
+              "result": "$465.21"
+            },
+            {
+              "amount": "$1,000.00",
+              "fees": "$67.79",
+              "result": "$932.21"
+            },
+            {
+              "amount": "$2,500.00",
+              "fees": "$166.79",
+              "result": "$2,333.21"
+            },
+            {
+              "amount": "$5,000.00",
+              "fees": "$331.79",
+              "result": "$4,668.21"
+            }
+          ]
+        }
+      ],
+      "related_calculators": []
+    },
+    {
+      "id": "stubhub",
+      "name": "StubHub",
+      "group": "hosting-events-tickets",
+      "schedules": [
+        {
+          "market": "US",
+          "currency": "USD",
+          "calculator_url": "https://sellerfeeclear.com/stubhub-fee-calculator/",
+          "calculator_title": "StubHub Fee Calculator",
+          "source_name": "StubHub seller fees",
+          "official_sources": [
+            "https://www.stubhub.com/sell"
+          ],
+          "fees": [],
+          "model_summary": "Applies StubHub's ~10% seller fee (adjustable by event/seller tier) and reverse-calculates list price to break even on ticket cost.",
+          "default_example_on_page": "Example: $150 ticket, 10% seller fee, $80 cost",
+          "worked_examples": [
+            {
+              "amount": "$50.00",
+              "fees": "$5.00",
+              "result": "-$35.00"
+            },
+            {
+              "amount": "$100.00",
+              "fees": "$10.00",
+              "result": "$10.00"
+            }
+          ],
+          "precomputed_table": [
+            {
+              "amount": "$10.00",
+              "fees": "$1.00",
+              "result": "-$71.00"
+            },
+            {
+              "amount": "$25.00",
+              "fees": "$2.50",
+              "result": "-$57.50"
+            },
+            {
+              "amount": "$50.00",
+              "fees": "$5.00",
+              "result": "-$35.00"
+            },
+            {
+              "amount": "$100.00",
+              "fees": "$10.00",
+              "result": "$10.00"
+            },
+            {
+              "amount": "$250.00",
+              "fees": "$25.00",
+              "result": "$145.00"
+            },
+            {
+              "amount": "$500.00",
+              "fees": "$50.00",
+              "result": "$370.00"
+            },
+            {
+              "amount": "$1,000.00",
+              "fees": "$100.00",
+              "result": "$820.00"
+            },
+            {
+              "amount": "$2,500.00",
+              "fees": "$250.00",
+              "result": "$2,170.00"
+            },
+            {
+              "amount": "$5,000.00",
+              "fees": "$500.00",
+              "result": "$4,420.00"
+            }
+          ]
+        }
+      ],
+      "related_calculators": []
+    }
+  ],
+  "comparison_calculators": [
+    "https://sellerfeeclear.com/stripe-vs-square-fee-calculator/",
+    "https://sellerfeeclear.com/paypal-vs-stripe-fee-calculator/",
+    "https://sellerfeeclear.com/ebay-vs-poshmark-fee-calculator/",
+    "https://sellerfeeclear.com/ebay-vs-etsy-fee-calculator/",
+    "https://sellerfeeclear.com/etsy-vs-shopify-fee-calculator/",
+    "https://sellerfeeclear.com/paypal-vs-square-fee-calculator/",
+    "https://sellerfeeclear.com/ebay-vs-mercari-fee-calculator/",
+    "https://sellerfeeclear.com/whatnot-vs-ebay-fee-calculator/",
+    "https://sellerfeeclear.com/ebay-vs-amazon-fee-calculator/",
+    "https://sellerfeeclear.com/depop-vs-ebay-fee-calculator/",
+    "https://sellerfeeclear.com/square-vs-clover-fee-calculator/",
+    "https://sellerfeeclear.com/airbnb-vs-vrbo-fee-calculator/"
+  ],
+  "hubs": {
+    "marketplaces": "https://sellerfeeclear.com/marketplace-calculators/",
+    "payments": "https://sellerfeeclear.com/payment-fee-calculators/",
+    "freelance_creator": "https://sellerfeeclear.com/freelance-creator-calculators/",
+    "hosting": "https://sellerfeeclear.com/hosting-mobility-calculators/",
+    "tickets_auctions": "https://sellerfeeclear.com/tickets-auctions-calculators/",
+    "comparisons": "https://sellerfeeclear.com/compare/",
+    "uk": "https://sellerfeeclear.com/uk/",
+    "au": "https://sellerfeeclear.com/au/",
+    "ca": "https://sellerfeeclear.com/ca/"
+  }
+}
