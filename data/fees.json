@@ -303,7 +303,7 @@
             {
               "fee": "Business seller",
               "applies_to": "Clothes, shoes and accessories",
-              "rate": "11.90% plus £0.30 / £0.40 per order"
+              "rate": "11.90% plus \u00a30.30 / \u00a30.40 per order"
             },
             {
               "fee": "Business seller",
@@ -313,7 +313,7 @@
             {
               "fee": "Business seller",
               "applies_to": "Jewellery and watches",
-              "rate": "14.90% up to £1,000, then 4%"
+              "rate": "14.90% up to \u00a31,000, then 4%"
             },
             {
               "fee": "Business seller",
@@ -326,64 +326,64 @@
               "rate": "20% added when the VAT-on-fees option is on. Published rates are ex-VAT"
             }
           ],
-          "default_example_on_page": "Example: £40 item + £3.50 postage, business seller, VAT on fees",
+          "default_example_on_page": "Example: \u00a340 item + \u00a33.50 postage, business seller, VAT on fees",
           "worked_examples": [
             {
-              "amount": "£50.00",
-              "fees": "£8.35",
-              "result": "£30.35"
+              "amount": "\u00a350.00",
+              "fees": "\u00a38.35",
+              "result": "\u00a330.35"
             },
             {
-              "amount": "£100.00",
-              "fees": "£15.70",
-              "result": "£73.00"
+              "amount": "\u00a3100.00",
+              "fees": "\u00a315.70",
+              "result": "\u00a373.00"
             }
           ],
           "precomputed_table": [
             {
-              "amount": "£10.00",
-              "fees": "£2.47",
-              "result": "-£3.77"
+              "amount": "\u00a310.00",
+              "fees": "\u00a32.47",
+              "result": "-\u00a33.77"
             },
             {
-              "amount": "£25.00",
-              "fees": "£4.67",
-              "result": "£9.03"
+              "amount": "\u00a325.00",
+              "fees": "\u00a34.67",
+              "result": "\u00a39.03"
             },
             {
-              "amount": "£50.00",
-              "fees": "£8.35",
-              "result": "£30.35"
+              "amount": "\u00a350.00",
+              "fees": "\u00a38.35",
+              "result": "\u00a330.35"
             },
             {
-              "amount": "£100.00",
-              "fees": "£15.70",
-              "result": "£73.00"
+              "amount": "\u00a3100.00",
+              "fees": "\u00a315.70",
+              "result": "\u00a373.00"
             },
             {
-              "amount": "£250.00",
-              "fees": "£37.75",
-              "result": "£200.95"
+              "amount": "\u00a3250.00",
+              "fees": "\u00a337.75",
+              "result": "\u00a3200.95"
             },
             {
-              "amount": "£500.00",
-              "fees": "£74.50",
-              "result": "£414.20"
+              "amount": "\u00a3500.00",
+              "fees": "\u00a374.50",
+              "result": "\u00a3414.20"
             },
             {
-              "amount": "£1,000.00",
-              "fees": "£148.00",
-              "result": "£840.70"
+              "amount": "\u00a31,000.00",
+              "fees": "\u00a3148.00",
+              "result": "\u00a3840.70"
             },
             {
-              "amount": "£2,500.00",
-              "fees": "£368.50",
-              "result": "£2,120.20"
+              "amount": "\u00a32,500.00",
+              "fees": "\u00a3368.50",
+              "result": "\u00a32,120.20"
             },
             {
-              "amount": "£5,000.00",
-              "fees": "£736.00",
-              "result": "£4,252.70"
+              "amount": "\u00a35,000.00",
+              "fees": "\u00a3736.00",
+              "result": "\u00a34,252.70"
             }
           ]
         },
@@ -698,72 +698,72 @@
             {
               "fee": "Vehicle parts",
               "applies_to": "Business seller",
-              "rate": "9.5% up to £750, then 3%"
+              "rate": "9.5% up to \u00a3750, then 3%"
             },
             {
               "fee": "Tyres, sat nav, power tools",
               "applies_to": "Business seller",
-              "rate": "6.9% up to £750, then 3%"
+              "rate": "6.9% up to \u00a3750, then 3%"
             }
           ],
-          "default_example_on_page": "Example: £100 vehicle part, business seller, VAT on fees",
+          "default_example_on_page": "Example: \u00a3100 vehicle part, business seller, VAT on fees",
           "worked_examples": [
             {
-              "amount": "£50.00",
-              "fees": "£6.40",
-              "result": "£43.60"
+              "amount": "\u00a350.00",
+              "fees": "\u00a36.40",
+              "result": "\u00a343.60"
             },
             {
-              "amount": "£100.00",
-              "fees": "£12.30",
-              "result": "£87.70"
+              "amount": "\u00a3100.00",
+              "fees": "\u00a312.30",
+              "result": "\u00a387.70"
             }
           ],
           "precomputed_table": [
             {
-              "amount": "£10.00",
-              "fees": "£1.55",
-              "result": "£8.45"
+              "amount": "\u00a310.00",
+              "fees": "\u00a31.55",
+              "result": "\u00a38.45"
             },
             {
-              "amount": "£25.00",
-              "fees": "£3.44",
-              "result": "£21.56"
+              "amount": "\u00a325.00",
+              "fees": "\u00a33.44",
+              "result": "\u00a321.56"
             },
             {
-              "amount": "£50.00",
-              "fees": "£6.40",
-              "result": "£43.60"
+              "amount": "\u00a350.00",
+              "fees": "\u00a36.40",
+              "result": "\u00a343.60"
             },
             {
-              "amount": "£100.00",
-              "fees": "£12.30",
-              "result": "£87.70"
+              "amount": "\u00a3100.00",
+              "fees": "\u00a312.30",
+              "result": "\u00a387.70"
             },
             {
-              "amount": "£250.00",
-              "fees": "£30.04",
-              "result": "£219.96"
+              "amount": "\u00a3250.00",
+              "fees": "\u00a330.04",
+              "result": "\u00a3219.96"
             },
             {
-              "amount": "£500.00",
-              "fees": "£59.58",
-              "result": "£440.42"
+              "amount": "\u00a3500.00",
+              "fees": "\u00a359.58",
+              "result": "\u00a3440.42"
             },
             {
-              "amount": "£1,000.00",
-              "fees": "£99.18",
-              "result": "£900.82"
+              "amount": "\u00a31,000.00",
+              "fees": "\u00a399.18",
+              "result": "\u00a3900.82"
             },
             {
-              "amount": "£2,500.00",
-              "fees": "£159.48",
-              "result": "£2,340.52"
+              "amount": "\u00a32,500.00",
+              "fees": "\u00a3159.48",
+              "result": "\u00a32,340.52"
             },
             {
-              "amount": "£5,000.00",
-              "fees": "£259.98",
-              "result": "£4,740.02"
+              "amount": "\u00a35,000.00",
+              "fees": "\u00a3259.98",
+              "result": "\u00a34,740.02"
             }
           ]
         }
@@ -804,8 +804,8 @@
             },
             {
               "fee": "Offsite Ads",
-              "applies_to": "Attributed order, optional under $10,000 sales",
-              "rate": "15%, or 12% once a shop has $10,000 in sales. Capped at $100"
+              "applies_to": "Attributed order. Every shop is enrolled by default. Opt out only if the shop has always made less than $10,000 USD in any 365 days",
+              "rate": "15%, or 12% once the shop has made $10,000 USD or more in any 365 days. Capped at $100 USD"
             }
           ],
           "default_example_on_page": "Example: $40 item + $5 shipping, US bank, listing fee included",
@@ -882,7 +882,7 @@
             {
               "fee": "Listing fee",
               "applies_to": "Billed as $0.20 USD",
-              "rate": "Shown as £0.16 until you edit it to the amount on your payment account"
+              "rate": "Shown as \u00a30.16 until you edit it to the amount on your payment account"
             },
             {
               "fee": "Transaction fee",
@@ -892,7 +892,7 @@
             {
               "fee": "Payment processing",
               "applies_to": "UK bank",
-              "rate": "4% + £0.20"
+              "rate": "4% + \u00a30.20"
             },
             {
               "fee": "Regulatory operating fee",
@@ -901,8 +901,8 @@
             },
             {
               "fee": "Offsite Ads",
-              "applies_to": "Attributed order",
-              "rate": "15% or 12%. The published cap is $100 USD; this table caps the GBP line at £100"
+              "applies_to": "Attributed order. Every shop is enrolled by default. Opt out only if the shop has always made less than $10,000 USD in any 365 days",
+              "rate": "15% or 12%. Capped at $100 USD, about \u00a378.75 at the European Central Bank rate (approximate)"
             },
             {
               "fee": "VAT on fees",
@@ -910,65 +910,65 @@
               "rate": "20% of Etsy fees"
             }
           ],
-          "model_summary": "Uses UK Etsy Payments rate (4% + £0.20) + 6.5% transaction fee + £0.16 listing fee + optional 20% VAT on Etsy seller fees.",
-          "default_example_on_page": "Example: £40 sale, £5 postage, VAT on fees on",
+          "model_summary": "Uses UK Etsy Payments rate (4% + \u00a30.20) + 6.5% transaction fee + \u00a30.16 listing fee + optional 20% VAT on Etsy seller fees.",
+          "default_example_on_page": "Example: \u00a340 sale, \u00a35 postage, VAT on fees on",
           "worked_examples": [
             {
-              "amount": "£50.00",
-              "fees": "£7.68",
-              "result": "£47.32"
+              "amount": "\u00a350.00",
+              "fees": "\u00a37.68",
+              "result": "\u00a347.32"
             },
             {
-              "amount": "£100.00",
-              "fees": "£14.27",
-              "result": "£90.73"
+              "amount": "\u00a3100.00",
+              "fees": "\u00a314.27",
+              "result": "\u00a390.73"
             }
           ],
           "precomputed_table": [
             {
-              "amount": "£10.00",
-              "fees": "£2.41",
-              "result": "£12.59"
+              "amount": "\u00a310.00",
+              "fees": "\u00a32.41",
+              "result": "\u00a312.59"
             },
             {
-              "amount": "£25.00",
-              "fees": "£4.38",
-              "result": "£25.62"
+              "amount": "\u00a325.00",
+              "fees": "\u00a34.38",
+              "result": "\u00a325.62"
             },
             {
-              "amount": "£50.00",
-              "fees": "£7.68",
-              "result": "£47.32"
+              "amount": "\u00a350.00",
+              "fees": "\u00a37.68",
+              "result": "\u00a347.32"
             },
             {
-              "amount": "£100.00",
-              "fees": "£14.27",
-              "result": "£90.73"
+              "amount": "\u00a3100.00",
+              "fees": "\u00a314.27",
+              "result": "\u00a390.73"
             },
             {
-              "amount": "£250.00",
-              "fees": "£34.03",
-              "result": "£220.97"
+              "amount": "\u00a3250.00",
+              "fees": "\u00a334.03",
+              "result": "\u00a3220.97"
             },
             {
-              "amount": "£500.00",
-              "fees": "£66.97",
-              "result": "£438.03"
+              "amount": "\u00a3500.00",
+              "fees": "\u00a366.97",
+              "result": "\u00a3438.03"
             },
             {
-              "amount": "£1,000.00",
-              "fees": "£132.85",
-              "result": "£872.15"
+              "amount": "\u00a31,000.00",
+              "fees": "\u00a3132.85",
+              "result": "\u00a3872.15"
             },
             {
-              "amount": "£2,500.00",
-              "fees": "£330.49",
-              "result": "£2,174.51"
+              "amount": "\u00a32,500.00",
+              "fees": "\u00a3330.49",
+              "result": "\u00a32,174.51"
             },
             {
-              "amount": "£5,000.00",
-              "fees": "£659.89",
-              "result": "£4,345.11"
+              "amount": "\u00a35,000.00",
+              "fees": "\u00a3659.89",
+              "result": "\u00a34,345.11"
             }
           ],
           "fees_source_page": "https://sellerfeeclear.com/etsy-fee-calculator/"
@@ -1022,72 +1022,72 @@
             {
               "fee": "FBA fulfilment",
               "applies_to": "Non-apparel, non-peak, from the current published schedule",
-              "rate": "By size tier and the $10 / $50 price bands"
+              "rate": "By size tier and the $10 / $50 price bands, plus a 3.5% fuel and logistics surcharge"
             },
             {
               "fee": "Monthly storage",
               "applies_to": "Standard-size, per cubic foot",
-              "rate": "$0.78 Jan–Sep, $2.40 Oct–Dec"
+              "rate": "$0.78 Jan\u2013Sep, $2.40 Oct\u2013Dec"
             }
           ],
           "default_example_on_page": "Example: $25 item, small standard, 5 oz, most categories",
           "worked_examples": [
             {
               "amount": "$50.00",
-              "fees": "$11.03",
-              "result": "$29.47"
+              "fees": "$11.36",
+              "result": "$29.14"
             },
             {
               "amount": "$100.00",
-              "fees": "$18.79",
-              "result": "$71.71"
+              "fees": "$19.13",
+              "result": "$71.37"
             }
           ],
           "precomputed_table": [
             {
               "amount": "$10.00",
-              "fees": "$5.03",
-              "result": "-$4.53"
+              "fees": "$5.36",
+              "result": "-$4.86"
             },
             {
               "amount": "$25.00",
-              "fees": "$7.28",
-              "result": "$8.22"
+              "fees": "$7.61",
+              "result": "$7.89"
             },
             {
               "amount": "$50.00",
-              "fees": "$11.03",
-              "result": "$29.47"
+              "fees": "$11.36",
+              "result": "$29.14"
             },
             {
               "amount": "$100.00",
-              "fees": "$18.79",
-              "result": "$71.71"
+              "fees": "$19.13",
+              "result": "$71.37"
             },
             {
               "amount": "$250.00",
-              "fees": "$41.29",
-              "result": "$199.21"
+              "fees": "$41.63",
+              "result": "$198.87"
             },
             {
               "amount": "$500.00",
-              "fees": "$78.79",
-              "result": "$411.71"
+              "fees": "$79.13",
+              "result": "$411.37"
             },
             {
               "amount": "$1,000.00",
-              "fees": "$153.79",
-              "result": "$836.71"
+              "fees": "$154.13",
+              "result": "$836.37"
             },
             {
               "amount": "$2,500.00",
-              "fees": "$378.79",
-              "result": "$2,111.71"
+              "fees": "$379.13",
+              "result": "$2,111.37"
             },
             {
               "amount": "$5,000.00",
-              "fees": "$753.79",
-              "result": "$4,236.71"
+              "fees": "$754.13",
+              "result": "$4,236.37"
             }
           ]
         },
@@ -1105,17 +1105,17 @@
             {
               "fee": "Referral",
               "applies_to": "Most categories",
-              "rate": "15%, minimum £0.25, on the price excluding VAT when you are VAT-registered"
+              "rate": "15%, minimum \u00a30.25, on the price excluding VAT when you are VAT-registered"
             },
             {
               "fee": "Referral",
               "applies_to": "Clothing and accessories",
-              "rate": "5% up to £15, 10% up to £20, 15% above. FBA above £40: 15% to £40 then 7%"
+              "rate": "5% up to \u00a315, 10% up to \u00a320, 15% above. FBA above \u00a340: 15% to \u00a340 then 7%"
             },
             {
               "fee": "Referral",
               "applies_to": "Consumer electronics and computers",
-              "rate": "7%, minimum £0.25"
+              "rate": "7%, minimum \u00a30.25"
             },
             {
               "fee": "Fulfilment",
@@ -1125,7 +1125,7 @@
             {
               "fee": "Monthly storage",
               "applies_to": "Standard-size, per cubic foot",
-              "rate": "£0.76 Jan–Sep, £1.51 Oct–Dec"
+              "rate": "\u00a30.76 Jan\u2013Sep, \u00a31.51 Oct\u2013Dec"
             },
             {
               "fee": "VAT on fees",
@@ -1133,64 +1133,64 @@
               "rate": "20% added to Amazon fees. VAT-registered sellers see it as reclaimable"
             }
           ],
-          "default_example_on_page": "Example: £50 clothing item, standard envelope, 180 g",
+          "default_example_on_page": "Example: \u00a350 clothing item, standard envelope, 180 g",
           "worked_examples": [
             {
-              "amount": "£50.00",
-              "fees": "£10.79",
-              "result": "£23.21"
+              "amount": "\u00a350.00",
+              "fees": "\u00a310.79",
+              "result": "\u00a323.21"
             },
             {
-              "amount": "£100.00",
-              "fees": "£14.99",
-              "result": "£69.01"
+              "amount": "\u00a3100.00",
+              "fees": "\u00a314.99",
+              "result": "\u00a369.01"
             }
           ],
           "precomputed_table": [
             {
-              "amount": "£10.00",
-              "fees": "£3.35",
-              "result": "-£9.35"
+              "amount": "\u00a310.00",
+              "fees": "\u00a33.35",
+              "result": "-\u00a39.35"
             },
             {
-              "amount": "£25.00",
-              "fees": "£7.25",
-              "result": "£1.75"
+              "amount": "\u00a325.00",
+              "fees": "\u00a37.25",
+              "result": "\u00a31.75"
             },
             {
-              "amount": "£50.00",
-              "fees": "£10.79",
-              "result": "£23.21"
+              "amount": "\u00a350.00",
+              "fees": "\u00a310.79",
+              "result": "\u00a323.21"
             },
             {
-              "amount": "£100.00",
-              "fees": "£14.99",
-              "result": "£69.01"
+              "amount": "\u00a3100.00",
+              "fees": "\u00a314.99",
+              "result": "\u00a369.01"
             },
             {
-              "amount": "£250.00",
-              "fees": "£27.59",
-              "result": "£206.41"
+              "amount": "\u00a3250.00",
+              "fees": "\u00a327.59",
+              "result": "\u00a3206.41"
             },
             {
-              "amount": "£500.00",
-              "fees": "£48.59",
-              "result": "£435.41"
+              "amount": "\u00a3500.00",
+              "fees": "\u00a348.59",
+              "result": "\u00a3435.41"
             },
             {
-              "amount": "£1,000.00",
-              "fees": "£90.59",
-              "result": "£893.41"
+              "amount": "\u00a31,000.00",
+              "fees": "\u00a390.59",
+              "result": "\u00a3893.41"
             },
             {
-              "amount": "£2,500.00",
-              "fees": "£216.59",
-              "result": "£2,267.41"
+              "amount": "\u00a32,500.00",
+              "fees": "\u00a3216.59",
+              "result": "\u00a32,267.41"
             },
             {
-              "amount": "£5,000.00",
-              "fees": "£426.59",
-              "result": "£4,557.41"
+              "amount": "\u00a35,000.00",
+              "fees": "\u00a3426.59",
+              "result": "\u00a34,557.41"
             }
           ]
         },
@@ -1478,64 +1478,64 @@
               "rate": "2%"
             }
           ],
-          "default_example_on_page": "Example: £100 Basic plan online card payment",
+          "default_example_on_page": "Example: \u00a3100 Basic plan online card payment",
           "worked_examples": [
             {
-              "amount": "£50.00",
-              "fees": "£1.25",
-              "result": "£48.75"
+              "amount": "\u00a350.00",
+              "fees": "\u00a31.25",
+              "result": "\u00a348.75"
             },
             {
-              "amount": "£100.00",
-              "fees": "£2.25",
-              "result": "£97.75"
+              "amount": "\u00a3100.00",
+              "fees": "\u00a32.25",
+              "result": "\u00a397.75"
             }
           ],
           "precomputed_table": [
             {
-              "amount": "£10.00",
-              "fees": "£0.45",
-              "result": "£9.55"
+              "amount": "\u00a310.00",
+              "fees": "\u00a30.45",
+              "result": "\u00a39.55"
             },
             {
-              "amount": "£25.00",
-              "fees": "£0.75",
-              "result": "£24.25"
+              "amount": "\u00a325.00",
+              "fees": "\u00a30.75",
+              "result": "\u00a324.25"
             },
             {
-              "amount": "£50.00",
-              "fees": "£1.25",
-              "result": "£48.75"
+              "amount": "\u00a350.00",
+              "fees": "\u00a31.25",
+              "result": "\u00a348.75"
             },
             {
-              "amount": "£100.00",
-              "fees": "£2.25",
-              "result": "£97.75"
+              "amount": "\u00a3100.00",
+              "fees": "\u00a32.25",
+              "result": "\u00a397.75"
             },
             {
-              "amount": "£250.00",
-              "fees": "£5.25",
-              "result": "£244.75"
+              "amount": "\u00a3250.00",
+              "fees": "\u00a35.25",
+              "result": "\u00a3244.75"
             },
             {
-              "amount": "£500.00",
-              "fees": "£10.25",
-              "result": "£489.75"
+              "amount": "\u00a3500.00",
+              "fees": "\u00a310.25",
+              "result": "\u00a3489.75"
             },
             {
-              "amount": "£1,000.00",
-              "fees": "£20.25",
-              "result": "£979.75"
+              "amount": "\u00a31,000.00",
+              "fees": "\u00a320.25",
+              "result": "\u00a3979.75"
             },
             {
-              "amount": "£2,500.00",
-              "fees": "£50.25",
-              "result": "£2,449.75"
+              "amount": "\u00a32,500.00",
+              "fees": "\u00a350.25",
+              "result": "\u00a32,449.75"
             },
             {
-              "amount": "£5,000.00",
-              "fees": "£100.25",
-              "result": "£4,899.75"
+              "amount": "\u00a35,000.00",
+              "fees": "\u00a3100.25",
+              "result": "\u00a34,899.75"
             }
           ]
         },
@@ -1552,7 +1552,7 @@
             {
               "fee": "Basic online card",
               "applies_to": "Domestic",
-              "rate": "1.7% + 30¢"
+              "rate": "1.7% + 30\u00a2"
             },
             {
               "fee": "Third-party fee",
@@ -1756,22 +1756,22 @@
             {
               "fee": "Domestic commercial and PayPal Checkout",
               "applies_to": "UK sender",
-              "rate": "2.90% + £0.30"
+              "rate": "2.90% + \u00a30.30"
             },
             {
               "fee": "Card-funded guest checkout",
               "applies_to": "UK",
-              "rate": "1.20% + £0.30"
+              "rate": "1.20% + \u00a30.30"
             },
             {
               "fee": "QR code",
-              "applies_to": "£10.01 and above",
-              "rate": "1.50% + £0.10"
+              "applies_to": "\u00a310.01 and above",
+              "rate": "1.50% + \u00a30.10"
             },
             {
               "fee": "QR code",
-              "applies_to": "£10.00 and below",
-              "rate": "2.00% + £0.05"
+              "applies_to": "\u00a310.00 and below",
+              "rate": "2.00% + \u00a30.05"
             },
             {
               "fee": "International",
@@ -1789,64 +1789,64 @@
               "rate": "3% above the base exchange rate"
             }
           ],
-          "default_example_on_page": "Example: £100 PayPal Checkout payment from the UK",
+          "default_example_on_page": "Example: \u00a3100 PayPal Checkout payment from the UK",
           "worked_examples": [
             {
-              "amount": "£50.00",
-              "fees": "£1.75",
-              "result": "£48.25"
+              "amount": "\u00a350.00",
+              "fees": "\u00a31.75",
+              "result": "\u00a348.25"
             },
             {
-              "amount": "£100.00",
-              "fees": "£3.20",
-              "result": "£96.80"
+              "amount": "\u00a3100.00",
+              "fees": "\u00a33.20",
+              "result": "\u00a396.80"
             }
           ],
           "precomputed_table": [
             {
-              "amount": "£10.00",
-              "fees": "£0.59",
-              "result": "£9.41"
+              "amount": "\u00a310.00",
+              "fees": "\u00a30.59",
+              "result": "\u00a39.41"
             },
             {
-              "amount": "£25.00",
-              "fees": "£1.03",
-              "result": "£23.97"
+              "amount": "\u00a325.00",
+              "fees": "\u00a31.03",
+              "result": "\u00a323.97"
             },
             {
-              "amount": "£50.00",
-              "fees": "£1.75",
-              "result": "£48.25"
+              "amount": "\u00a350.00",
+              "fees": "\u00a31.75",
+              "result": "\u00a348.25"
             },
             {
-              "amount": "£100.00",
-              "fees": "£3.20",
-              "result": "£96.80"
+              "amount": "\u00a3100.00",
+              "fees": "\u00a33.20",
+              "result": "\u00a396.80"
             },
             {
-              "amount": "£250.00",
-              "fees": "£7.55",
-              "result": "£242.45"
+              "amount": "\u00a3250.00",
+              "fees": "\u00a37.55",
+              "result": "\u00a3242.45"
             },
             {
-              "amount": "£500.00",
-              "fees": "£14.80",
-              "result": "£485.20"
+              "amount": "\u00a3500.00",
+              "fees": "\u00a314.80",
+              "result": "\u00a3485.20"
             },
             {
-              "amount": "£1,000.00",
-              "fees": "£29.30",
-              "result": "£970.70"
+              "amount": "\u00a31,000.00",
+              "fees": "\u00a329.30",
+              "result": "\u00a3970.70"
             },
             {
-              "amount": "£2,500.00",
-              "fees": "£72.80",
-              "result": "£2,427.20"
+              "amount": "\u00a32,500.00",
+              "fees": "\u00a372.80",
+              "result": "\u00a32,427.20"
             },
             {
-              "amount": "£5,000.00",
-              "fees": "£145.30",
-              "result": "£4,854.70"
+              "amount": "\u00a35,000.00",
+              "fees": "\u00a3145.30",
+              "result": "\u00a34,854.70"
             }
           ]
         },
@@ -2159,64 +2159,64 @@
               "rate": "3.15% + 20p"
             }
           ],
-          "default_example_on_page": "Example: £100 domestic card payment",
+          "default_example_on_page": "Example: \u00a3100 domestic card payment",
           "worked_examples": [
             {
-              "amount": "£50.00",
-              "fees": "£0.95",
-              "result": "£49.05"
+              "amount": "\u00a350.00",
+              "fees": "\u00a30.95",
+              "result": "\u00a349.05"
             },
             {
-              "amount": "£100.00",
-              "fees": "£1.70",
-              "result": "£98.30"
+              "amount": "\u00a3100.00",
+              "fees": "\u00a31.70",
+              "result": "\u00a398.30"
             }
           ],
           "precomputed_table": [
             {
-              "amount": "£10.00",
-              "fees": "£0.35",
-              "result": "£9.65"
+              "amount": "\u00a310.00",
+              "fees": "\u00a30.35",
+              "result": "\u00a39.65"
             },
             {
-              "amount": "£25.00",
-              "fees": "£0.58",
-              "result": "£24.42"
+              "amount": "\u00a325.00",
+              "fees": "\u00a30.58",
+              "result": "\u00a324.42"
             },
             {
-              "amount": "£50.00",
-              "fees": "£0.95",
-              "result": "£49.05"
+              "amount": "\u00a350.00",
+              "fees": "\u00a30.95",
+              "result": "\u00a349.05"
             },
             {
-              "amount": "£100.00",
-              "fees": "£1.70",
-              "result": "£98.30"
+              "amount": "\u00a3100.00",
+              "fees": "\u00a31.70",
+              "result": "\u00a398.30"
             },
             {
-              "amount": "£250.00",
-              "fees": "£3.95",
-              "result": "£246.05"
+              "amount": "\u00a3250.00",
+              "fees": "\u00a33.95",
+              "result": "\u00a3246.05"
             },
             {
-              "amount": "£500.00",
-              "fees": "£7.70",
-              "result": "£492.30"
+              "amount": "\u00a3500.00",
+              "fees": "\u00a37.70",
+              "result": "\u00a3492.30"
             },
             {
-              "amount": "£1,000.00",
-              "fees": "£15.20",
-              "result": "£984.80"
+              "amount": "\u00a31,000.00",
+              "fees": "\u00a315.20",
+              "result": "\u00a3984.80"
             },
             {
-              "amount": "£2,500.00",
-              "fees": "£37.70",
-              "result": "£2,462.30"
+              "amount": "\u00a32,500.00",
+              "fees": "\u00a337.70",
+              "result": "\u00a32,462.30"
             },
             {
-              "amount": "£5,000.00",
-              "fees": "£75.20",
-              "result": "£4,924.80"
+              "amount": "\u00a35,000.00",
+              "fees": "\u00a375.20",
+              "result": "\u00a34,924.80"
             }
           ]
         },
@@ -3398,67 +3398,67 @@
             {
               "fee": "Processing",
               "applies_to": "Order total",
-              "rate": "2.42% + £0.25, plus VAT"
+              "rate": "2.42% + \u00a30.25, plus VAT"
             }
           ],
-          "default_example_on_page": "Example: £50 Whatnot sale, standard commission",
+          "default_example_on_page": "Example: \u00a350 Whatnot sale, standard commission",
           "worked_examples": [
             {
-              "amount": "£50.00",
-              "fees": "£5.76",
-              "result": "£44.24"
+              "amount": "\u00a350.00",
+              "fees": "\u00a35.76",
+              "result": "\u00a344.24"
             },
             {
-              "amount": "£100.00",
-              "fees": "£11.21",
-              "result": "£88.79"
+              "amount": "\u00a3100.00",
+              "fees": "\u00a311.21",
+              "result": "\u00a388.79"
             }
           ],
           "precomputed_table": [
             {
-              "amount": "£10.00",
-              "fees": "£1.39",
-              "result": "£8.61"
+              "amount": "\u00a310.00",
+              "fees": "\u00a31.39",
+              "result": "\u00a38.61"
             },
             {
-              "amount": "£25.00",
-              "fees": "£3.04",
-              "result": "£21.96"
+              "amount": "\u00a325.00",
+              "fees": "\u00a33.04",
+              "result": "\u00a321.96"
             },
             {
-              "amount": "£50.00",
-              "fees": "£5.76",
-              "result": "£44.24"
+              "amount": "\u00a350.00",
+              "fees": "\u00a35.76",
+              "result": "\u00a344.24"
             },
             {
-              "amount": "£100.00",
-              "fees": "£11.21",
-              "result": "£88.79"
+              "amount": "\u00a3100.00",
+              "fees": "\u00a311.21",
+              "result": "\u00a388.79"
             },
             {
-              "amount": "£250.00",
-              "fees": "£27.58",
-              "result": "£222.42"
+              "amount": "\u00a3250.00",
+              "fees": "\u00a327.58",
+              "result": "\u00a3222.42"
             },
             {
-              "amount": "£500.00",
-              "fees": "£54.84",
-              "result": "£445.16"
+              "amount": "\u00a3500.00",
+              "fees": "\u00a354.84",
+              "result": "\u00a3445.16"
             },
             {
-              "amount": "£1,000.00",
-              "fees": "£109.38",
-              "result": "£890.62"
+              "amount": "\u00a31,000.00",
+              "fees": "\u00a3109.38",
+              "result": "\u00a3890.62"
             },
             {
-              "amount": "£2,500.00",
-              "fees": "£273.00",
-              "result": "£2,227.00"
+              "amount": "\u00a32,500.00",
+              "fees": "\u00a3273.00",
+              "result": "\u00a32,227.00"
             },
             {
-              "amount": "£5,000.00",
-              "fees": "£545.70",
-              "result": "£4,454.30"
+              "amount": "\u00a35,000.00",
+              "fees": "\u00a3545.70",
+              "result": "\u00a34,454.30"
             }
           ]
         }
@@ -4203,67 +4203,67 @@
             {
               "fee": "Buyer Protection",
               "applies_to": "Buyer pays",
-              "rate": "5% + £0.70"
+              "rate": "5% + \u00a30.70"
             }
           ],
-          "default_example_on_page": "Example: £25 sale, no bump",
+          "default_example_on_page": "Example: \u00a325 sale, no bump",
           "worked_examples": [
             {
-              "amount": "£50.00",
-              "fees": "£0.00",
-              "result": "£50.00"
+              "amount": "\u00a350.00",
+              "fees": "\u00a30.00",
+              "result": "\u00a350.00"
             },
             {
-              "amount": "£100.00",
-              "fees": "£0.00",
-              "result": "£100.00"
+              "amount": "\u00a3100.00",
+              "fees": "\u00a30.00",
+              "result": "\u00a3100.00"
             }
           ],
           "precomputed_table": [
             {
-              "amount": "£10.00",
-              "fees": "£0.00",
-              "result": "£10.00"
+              "amount": "\u00a310.00",
+              "fees": "\u00a30.00",
+              "result": "\u00a310.00"
             },
             {
-              "amount": "£25.00",
-              "fees": "£0.00",
-              "result": "£25.00"
+              "amount": "\u00a325.00",
+              "fees": "\u00a30.00",
+              "result": "\u00a325.00"
             },
             {
-              "amount": "£50.00",
-              "fees": "£0.00",
-              "result": "£50.00"
+              "amount": "\u00a350.00",
+              "fees": "\u00a30.00",
+              "result": "\u00a350.00"
             },
             {
-              "amount": "£100.00",
-              "fees": "£0.00",
-              "result": "£100.00"
+              "amount": "\u00a3100.00",
+              "fees": "\u00a30.00",
+              "result": "\u00a3100.00"
             },
             {
-              "amount": "£250.00",
-              "fees": "£0.00",
-              "result": "£250.00"
+              "amount": "\u00a3250.00",
+              "fees": "\u00a30.00",
+              "result": "\u00a3250.00"
             },
             {
-              "amount": "£500.00",
-              "fees": "£0.00",
-              "result": "£500.00"
+              "amount": "\u00a3500.00",
+              "fees": "\u00a30.00",
+              "result": "\u00a3500.00"
             },
             {
-              "amount": "£1,000.00",
-              "fees": "£0.00",
-              "result": "£1,000.00"
+              "amount": "\u00a31,000.00",
+              "fees": "\u00a30.00",
+              "result": "\u00a31,000.00"
             },
             {
-              "amount": "£2,500.00",
-              "fees": "£0.00",
-              "result": "£2,500.00"
+              "amount": "\u00a32,500.00",
+              "fees": "\u00a30.00",
+              "result": "\u00a32,500.00"
             },
             {
-              "amount": "£5,000.00",
-              "fees": "£0.00",
-              "result": "£5,000.00"
+              "amount": "\u00a35,000.00",
+              "fees": "\u00a30.00",
+              "result": "\u00a35,000.00"
             }
           ]
         }
