@@ -804,8 +804,8 @@
             },
             {
               "fee": "Offsite Ads",
-              "applies_to": "Attributed order, optional under $10,000 sales",
-              "rate": "15%, or 12% once a shop has $10,000 in sales. Capped at $100"
+              "applies_to": "Attributed order. Every shop is enrolled by default. Opt out only if the shop has always made less than $10,000 USD in any 365 days",
+              "rate": "15%, or 12% once the shop has made $10,000 USD or more in any 365 days. Capped at $100 USD"
             }
           ],
           "default_example_on_page": "Example: $40 item + $5 shipping, US bank, listing fee included",
@@ -901,8 +901,8 @@
             },
             {
               "fee": "Offsite Ads",
-              "applies_to": "Attributed order",
-              "rate": "15% or 12%. The published cap is $100 USD; this table caps the GBP line at £100"
+              "applies_to": "Attributed order. Every shop is enrolled by default. Opt out only if the shop has always made less than $10,000 USD in any 365 days",
+              "rate": "15% or 12%. Capped at $100 USD, about £78.75 at the European Central Bank rate (approximate)"
             },
             {
               "fee": "VAT on fees",
@@ -1022,7 +1022,7 @@
             {
               "fee": "FBA fulfilment",
               "applies_to": "Non-apparel, non-peak, from the current published schedule",
-              "rate": "By size tier and the $10 / $50 price bands"
+              "rate": "By size tier and the $10 / $50 price bands, plus a 3.5% fuel and logistics surcharge"
             },
             {
               "fee": "Monthly storage",
@@ -1034,60 +1034,60 @@
           "worked_examples": [
             {
               "amount": "$50.00",
-              "fees": "$11.03",
-              "result": "$29.47"
+              "fees": "$11.36",
+              "result": "$29.14"
             },
             {
               "amount": "$100.00",
-              "fees": "$18.79",
-              "result": "$71.71"
+              "fees": "$19.13",
+              "result": "$71.37"
             }
           ],
           "precomputed_table": [
             {
               "amount": "$10.00",
-              "fees": "$5.03",
-              "result": "-$4.53"
+              "fees": "$5.36",
+              "result": "-$4.86"
             },
             {
               "amount": "$25.00",
-              "fees": "$7.28",
-              "result": "$8.22"
+              "fees": "$7.61",
+              "result": "$7.89"
             },
             {
               "amount": "$50.00",
-              "fees": "$11.03",
-              "result": "$29.47"
+              "fees": "$11.36",
+              "result": "$29.14"
             },
             {
               "amount": "$100.00",
-              "fees": "$18.79",
-              "result": "$71.71"
+              "fees": "$19.13",
+              "result": "$71.37"
             },
             {
               "amount": "$250.00",
-              "fees": "$41.29",
-              "result": "$199.21"
+              "fees": "$41.63",
+              "result": "$198.87"
             },
             {
               "amount": "$500.00",
-              "fees": "$78.79",
-              "result": "$411.71"
+              "fees": "$79.13",
+              "result": "$411.37"
             },
             {
               "amount": "$1,000.00",
-              "fees": "$153.79",
-              "result": "$836.71"
+              "fees": "$154.13",
+              "result": "$836.37"
             },
             {
               "amount": "$2,500.00",
-              "fees": "$378.79",
-              "result": "$2,111.71"
+              "fees": "$379.13",
+              "result": "$2,111.37"
             },
             {
               "amount": "$5,000.00",
-              "fees": "$753.79",
-              "result": "$4,236.71"
+              "fees": "$754.13",
+              "result": "$4,236.37"
             }
           ]
         },

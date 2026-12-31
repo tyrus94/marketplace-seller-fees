@@ -233,7 +233,7 @@ Official fee pages: [www.ebay.co.uk](https://www.ebay.co.uk/help/selling/fees-cr
 | Listing fee | Each listing | $0.20 |
 | Transaction fee | Item price plus shipping. US sales tax is excluded | 6.50% |
 | Payment processing | US bank, on the order including tax | 3% + $0.25 |
-| Offsite Ads | Attributed order, optional under $10,000 sales | 15%, or 12% once a shop has $10,000 in sales. Capped at $100 |
+| Offsite Ads | Attributed order. Every shop is enrolled by default. Opt out only if the shop has always made less than $10,000 USD in any 365 days | 15%, or 12% once the shop has made $10,000 USD or more in any 365 days. Capped at $100 USD |
 
 Official fee pages: [help.etsy.com](https://help.etsy.com/hc/en-gb/articles/1500011073202-What-is-a-Regulatory-Operating-Fee) · [www.etsy.com](https://www.etsy.com/legal/etsy-payments/) · [www.etsy.com](https://www.etsy.com/legal/fees/)
 
@@ -245,7 +245,7 @@ Official fee pages: [help.etsy.com](https://help.etsy.com/hc/en-gb/articles/1500
 | Transaction fee | Item price plus postage | 6.50% |
 | Payment processing | UK bank | 4% + £0.20 |
 | Regulatory operating fee | Item price plus postage | 0.48% |
-| Offsite Ads | Attributed order | 15% or 12%. The published cap is $100 USD; this table caps the GBP line at £100 |
+| Offsite Ads | Attributed order. Every shop is enrolled by default. Opt out only if the shop has always made less than $10,000 USD in any 365 days | 15% or 12%. Capped at $100 USD, about £78.75 at the European Central Bank rate (approximate) |
 | VAT on fees | When the VAT option is on | 20% of Etsy fees |
 
 Official fee pages: [www.etsy.com](https://www.etsy.com/legal/fees/)
@@ -262,7 +262,7 @@ Related: [Etsy Profit Calculator](https://sellerfeeclear.com/etsy-profit-calcula
 | Referral | Clothing and accessories | 5% at $15 or less, 10% above $15 up to $20, 17% above $20 |
 | Referral | Consumer electronics and computers | 8%, minimum $0.30 |
 | Referral | Electronics accessories | 15% up to $100, then 8% |
-| FBA fulfilment | Non-apparel, non-peak, from the current published schedule | By size tier and the $10 / $50 price bands |
+| FBA fulfilment | Non-apparel, non-peak, from the current published schedule | By size tier and the $10 / $50 price bands, plus a 3.5% fuel and logistics surcharge |
 | Monthly storage | Standard-size, per cubic foot | $0.78 Jan–Sep, $2.40 Oct–Dec |
 
 Official fee pages: [sell.amazon.com](https://sell.amazon.com/pricing) · [sellingpartners.aboutamazon.com](https://sellingpartners.aboutamazon.com/update-to-u-s-referral-and-fulfillment-by-amazon-fees-for-2026)
@@ -778,8 +778,8 @@ These are the worked examples published for each calculator on sellerfeeclear.co
 | [Etsy Fee Calculator](https://sellerfeeclear.com/etsy-fee-calculator/) | $40 item + $5 shipping, US bank, listing fee included | $100.00 | $10.43 | $78.57 |
 | [Etsy UK Fee Calculator](https://sellerfeeclear.com/uk/etsy-fee-calculator/) | £40 sale, £5 postage, VAT on fees on | £50.00 | £7.68 | £47.32 |
 | [Etsy UK Fee Calculator](https://sellerfeeclear.com/uk/etsy-fee-calculator/) | £40 sale, £5 postage, VAT on fees on | £100.00 | £14.27 | £90.73 |
-| [Amazon FBA Calculator](https://sellerfeeclear.com/amazon-fba-calculator/) | $25 item, small standard, 5 oz, most categories | $50.00 | $11.03 | $29.47 |
-| [Amazon FBA Calculator](https://sellerfeeclear.com/amazon-fba-calculator/) | $25 item, small standard, 5 oz, most categories | $100.00 | $18.79 | $71.71 |
+| [Amazon FBA Calculator](https://sellerfeeclear.com/amazon-fba-calculator/) | $25 item, small standard, 5 oz, most categories | $50.00 | $11.36 | $29.14 |
+| [Amazon FBA Calculator](https://sellerfeeclear.com/amazon-fba-calculator/) | $25 item, small standard, 5 oz, most categories | $100.00 | $19.13 | $71.37 |
 | [Amazon FBA Calculator UK](https://sellerfeeclear.com/uk/amazon-fba-calculator/) | £50 clothing item, standard envelope, 180 g | £50.00 | £10.79 | £23.21 |
 | [Amazon FBA Calculator UK](https://sellerfeeclear.com/uk/amazon-fba-calculator/) | £50 clothing item, standard envelope, 180 g | £100.00 | £14.99 | £69.01 |
 | [Amazon Australia FBA Calculator](https://sellerfeeclear.com/au/amazon-fba-calculator/) | A$50 Home and Kitchen item, 0.5 kg standard parcel | A$50.00 | A$14.73 | A$35.27 |
